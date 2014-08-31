@@ -1,12 +1,12 @@
 ## Introduction
 
-The pdf version of this tutorial, which is the recommended format, is available at https://github.com/javaplex/javaplex/releases/download/4.2.1/javaplex_tutorial.pdf.
+The pdf version of this tutorial, which is the recommended format, is available at https://github.com/appliedtopology/javaplex/releases/download/4.2.1/javaplex_tutorial.pdf.
 
 ### JavaPlex
 
-JavaPlex is a Java software package for computing the persistent homology of filtered chain complexes, with special emphasis on applications arising in topological data analysis. The main author is Andrew Tausz. JavaPlex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo Johansson. The main motivation for the development of JavaPlex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for JavaPlex is http://javaplex.github.io/javaplex/, the documentation overview is at https://github.com/javaplex/javaplex/wiki/Overview, and the javadoc tree for the library is at http://javaplex.github.io/javaplex/doc/.
+JavaPlex is a Java software package for computing the persistent homology of filtered chain complexes, with special emphasis on applications arising in topological data analysis. The main author is Andrew Tausz. JavaPlex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo Johansson. The main motivation for the development of JavaPlex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for JavaPlex is http://appliedtopology.github.io/javaplex/, the documentation overview is at https://github.com/appliedtopology/javaplex/wiki/Overview, and the javadoc tree for the library is at http://appliedtopology.github.io/javaplex/doc/.
 
-This tutorial is written for those using JavaPlex with Matlab. However, one can run JavaPlex without Matlab; see https://github.com/javaplex/javaplex/wiki/Interoperability.
+This tutorial is written for those using JavaPlex with Matlab. However, one can run JavaPlex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
 
 If you are interested in JavaPlex, then you may also be interested in the software package Dionysus by Dmitriy Morozov (http://www.mrzv.org/software/dionysus) or the software package Persus by Vidit Nanda (http://www.sas.upenn.edu/~vnanda/perseus/index.html).
 
