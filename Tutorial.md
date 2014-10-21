@@ -30,7 +30,7 @@ ans = Java 1.5.0_13 with Apple Inc.   Java Hotspot(TM) Client VM mixed mode, sha
 
 JavaPlex requires version number 1.5 or higher.
 
-To install JavaPlex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples. It should be called something like `matlab-examples-4.2.1.tar.gz`.
+To install JavaPlex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.1.tar.gz`.
 Extract the zip file. The resulting folder should be called `matlab_examples`. 
 
 Change directories in Matlab  to `matlab_examples`. Run the `load_javaplex.m` file. 
