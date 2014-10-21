@@ -1,6 +1,6 @@
 ## Introduction
 
-The pdf version of this tutorial, which is the recommended format, is available at https://github.com/appliedtopology/javaplex/releases/download/4.2.1/javaplex_tutorial.pdf.
+The pdf version of this tutorial, which is the recommended format, is available at for download at https://github.com/appliedtopology/javaplex/releases/. It is called `javaplex_tutorial.pdf`.
 
 ### JavaPlex
 
