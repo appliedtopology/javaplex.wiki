@@ -5,7 +5,7 @@ In addition to keeping extensibility as a watchword through the development, jav
 ## Where to go from here?
 
   * [Download](https://github.com/javaplex/javaplex/tree/master/dist) the software
-  * Download and read the [tutorial PDF (`javaplex_tutorial.pdf')](https://github.com/appliedtopology/javaplex/releases/) or the [tutorial wiki page](https://github.com/appliedtopology/javaplex/wiki/Tutorial)
+  * Read the [tutorial PDF (download javaplex_tutorial.pdf)](https://github.com/appliedtopology/javaplex/releases/) or the [tutorial wiki page](https://github.com/appliedtopology/javaplex/wiki/Tutorial)
   * Read the [javadoc documentation](http://appliedtopology.github.io/javaplex/doc/)
   * Compute your own barcodes 
   * Create your own extensions
