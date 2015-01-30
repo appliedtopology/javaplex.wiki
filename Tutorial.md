@@ -17,7 +17,7 @@ Please email Henry at `hadams@math.duke.edu` or Andrew at `andrew.tausz@gmail.co
 
 ### License
 
-JavaPlex is an open source software package under the Open BSD License. The source code can be found at https://github.com/javaplex/javaplex.
+JavaPlex is an open source software package under the Open BSD License. The source code can be found at https://github.com/appliedtopology/javaplex.
 
 
 ### Installation for Matlab
@@ -160,7 +160,7 @@ The Matlab script corresponding to this section is `explicit_simplex_example.m`,
 
 _Circle example._ Let's build a simplicial complex homeomorphic to a circle. We have three 0-simplices: _[0]_, _[1]_, _[2]_, and three 1-simplices: _[0,1]_, _[0,2]_, _[1,2]_.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
 
 
 
@@ -275,7 +275,7 @@ Let's build a stream with nontrivial filtration times. If your filtration times 
 
 _House example._ The Matlab script corresponding to this section is `house_example.m`.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/houseFig.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/houseFig.png)
 
 We build a house, with the vertices and edges on the square appearing at time 0, with the top vertex appearing at time 1, with the roof edges appearing at times 2 and 3, and with the roof 2-simplex appearing at time 7.
 ```matlab
@@ -370,7 +370,7 @@ The Matlab function `plot_barcodes.m` lets us display the intervals as Betti bar
 ```
 The file `house.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/house.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/house.png)
 
 The filtration times are on the horizontal axis. The _Betti<sub>k</sub>_ number of the stream at filtration time _t_ is the number of intervals in the dimension _k_ plot that intersect a vertical line through _t_. Check that the displayed intervals agree with the filtration times we built into the house stream. At time 0, a connected component and a 1-dimensional hole form. At time 1, a second connected component appears, which joins to the first at time 2. A second 1-dimensional hole forms at time 3, and closes at time 7. 
 
@@ -404,7 +404,7 @@ A point cloud is a finite metric space, that is, a finite set of points equipped
 
 _House example._ Let's give Euclidean coordinates to the points of our house.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/houseCoord.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/houseCoord.png)
 
 You can enter these coordinates manually.
 ```matlab
@@ -587,7 +587,7 @@ We display the Betti intervals. Parameter `options.max_filtration_value` is the 
 ```
 The file `ripsHouse.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/ripsHouse.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/ripsHouse.png)
 
 Check that these plots are consistent with the Vietoris-Rips definition: edges _[3,5]_ and _[4,5]_ appear at filtration time _t = √2_; the square appears at _t = 2_; the square closes at _t = √8_. 
 
@@ -621,7 +621,7 @@ num_simplices = 82479
 ```
 Setting the parameter `options.side_by_side` equal to `true` makes it such that the Betti barcodes of different dimensions are plotted side by side instead of above and below each other. The file `ripsTorus.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/ripsTorus.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/ripsTorus.png)
 
 The diameter of this torus (before adding noise) is _√8_, so choosing _t<sub>max</sub> = 0.9_ likely will not show all homological activity. However, the torus will be reasonably connected by this time. Note the semi-infinite intervals match the correct numbers _Betti<sub>0</sub> = 1_, _Betti<sub>1</sub> = 2_, _Betti<sub>2</sub> = 1_ for a torus.
 
@@ -691,7 +691,7 @@ We plot the two sets of landmark points to see the difference between random and
 >> title('Maxmin landmark selection');
 ```
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/fig8lands.PNG)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/fig8lands.PNG)
 
 Sequential maxmin seems to do a better job of choosing landmarks that cover the figure eight and that are spread apart. 
 
@@ -759,7 +759,7 @@ We plot the Betti intervals.
 ```
 The file `witnessTorus.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/witnessTorus.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/witnessTorus.png)
 
 The idea of persistent homology is that long intervals should correspond to real topological features, whereas short intervals are considered to be noise. The plot above shows that for a long range, the torus numbers _Betti<sub>0</sub> = 1_, _Betti<sub>1</sub> = 2_, _Betti<sub>2</sub> = 1_ are obtained. Your plot should contain a similar range. 
 
@@ -819,7 +819,7 @@ num_simplices = 56518          # Generally close to 50000
 ```
 The file `lazySphere.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/lazySphere.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazySphere.png)
 
 _Exercise_:
 In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus. 
@@ -877,7 +877,7 @@ num_simplices = 12036          # Generally between 10000 and 25000
 ```
 The file `lazyRange.png` is saved to your current directory.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/lazyRange.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazyRange.png)
 Betti intervals for the lazy witness complex built from _X<sup>5</sup>(300,30)_
 
 The plots above show that for a long range, the circle Betti numbers _Betti<sub>0</sub> = Betti<sub>1</sub> = 1_ are obtained. Your plot should contain a similar range. This is good evidence that the core subset _X<sup>5</sup>(300,30)_ is well-approximated by a circle. 
@@ -889,7 +889,7 @@ Our _5 x 5_ normalized patches are currently in the pixel basis: every coordinat
 
 Two of the DCT basis vectors are horizontal and linear gradients.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/linearGrad.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/linearGrad.png)
 We plot the projection of `pointsRangeDct` onto the linear gradient DCT basis vectors.
 ```matlab
 >> scatter(pointsRangeDct(:,1), pointsRangeDct(:,5), '.') 
@@ -897,10 +897,10 @@ axis square
 ```
 
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/r5k300c30.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/r5k300c30.png)
 Projection of _X<sup>5</sup>(300,30)_
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/primaryCircle.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/primaryCircle.png)
 Range primary circle
 
 
@@ -941,7 +941,7 @@ It is possible to display the simplices in a stream, along with their filtration
 
 ### Computing the bottleneck distance}
 
-It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file https://github.com/javaplex/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m in the folder tutorial_examples.
+It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m in the folder tutorial_examples.
 
 
 ## <a name="Dense core subsets "/> Appendix: Dense core subsets 
@@ -1024,7 +1024,7 @@ Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers.
 _Solution_:
 See the Matlab script `exercise_1.m` in folder `tutorial_solutions` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/torus.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/torus.png)
 
 _Exercise_:
 Build a simplicial complex homeomorphic to the Klein bottle. Check that it has the same Betti numbers as the torus over _Z/2Z_ coefficients but different Betti numbers over _Z/3Z_ coefficients. 
@@ -1032,7 +1032,7 @@ Build a simplicial complex homeomorphic to the Klein bottle. Check that it has t
 _Solution_:
 See the Matlab script `exercise_2.m` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides, with left and right sides identified with a twist. 
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/klein.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/klein.png)
 
 _Exercise_:
 Build a simplicial complex homeomorphic to the projective plane. Find its Betti numbers over _Z/2Z_ and _Z/3Z_ coefficients.
@@ -1040,7 +1040,7 @@ Build a simplicial complex homeomorphic to the projective plane. Find its Betti 
 _Solution_:
 See the Matlab script `exercise_3.m` for a solution. We use the minimal triangulation for the projective plane, which contains 6 vertices.
 
-![](https://github.com/javaplex/javaplex/raw/master/reports/javaplex_tutorial/projPlane.png)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/projPlane.png)
 
 _Exercise_:
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat torus. Create an explicit metric space from this distance matrix.
