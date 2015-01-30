@@ -333,7 +333,7 @@ The second input of this command is the dimension of the intervals, and the thir
 We compute a representative cycle for each barcode.
 ```matlab
 >> intervals = persistence.computeAnnotatedIntervals(stream)
-intervals 
+intervals =
 
 Dimension: 1
 [3.0, 7.0): [4,5] + [3,4] + -[3,5]
@@ -345,7 +345,13 @@ Dimension: 0
 
 One _Betti<sub>0</sub>_ interval and one _Betti<sub>1</sub>_ interval are semi-infinite. 
 ```matlab
->> infinite_barcodes = intervals.getInfiniteIntervals();
+>> infinite_barcodes = intervals.getInfiniteIntervals()
+infinite_barcodes = 
+
+Dimension: 1
+[0.0, infinity): [1,4] + [2,3] + [1,2] + [3,4]
+Dimension: 0
+[0.0, infinity): [1]
 ```
 We can print the Betti numbers (at the largest filtration time 7) as an array
 ```matlab
