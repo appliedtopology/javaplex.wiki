@@ -45,69 +45,9 @@ ans = edu.stanford.math.plex4.streams.impl.ExplicitSimplexStream@513fd4
 Your output should be the same except for the last several characters. Each time upon starting a new Matlab session, you will need to run `load_javaplex.m`.
 
 
-### Java heap size
-
-Depending on the size of your JavaPlex computations, you may need to increase the maximum Java heap size. This should not be necessary for the examples in this tutorial.
-
-The following command returns your maximum heap size in bytes.
-```matlab
->> java.lang.Runtime.getRuntime.maxMemory
-ans = 130875392
-```
-My Matlab installation sets the limit to approximately 128 megabytes by default. To increase your limit to, say, 1.5 gigabytes, create a file named `java.opts` in your Matlab directory which contains the text `-Xmx1500m` and then restart Matlab. For more information, please see this link: http://www.mathworks.com/support/solutions/en/data/1-18I2C/.
-
-
 ### Accompanying files
 
-The following Matlab scripts containing the commands in this tutorial are available in the folder `tutorial_examples`. This means that you don't need to type in each command individually.
-
-  * `bottleneck_distance_example.m`
-  * `core_subsets_example.m`
-  * `euler_characteristic_example.m`
-  * `explicit_metric_space.m`
-  * `explicit_simplex_example.m`
-  * `house_example.m`
-  * `image_patch_examples.m`
-  * `landmark_example.m`
-  * `lazy_witness_example.m`
-  * `pointcloud_examples.m`
-  * `rips_example.m`
-  * `witness_example.m`
-
-The folder `tutorial_examples` also contains the following Matlab functions
-
-  * `coreSubset.m`
-  * `dct.m`
-  * `eulerCharacteristic.m`
-  * `kDensitySlow.m`
-
-and the following Matlab data files
-
-  * `pointsRange.mat`
-  * `pointsTorusGrid.mat`
-
-which are used in this tutorial.
-
-The folder `tutorial_solutions` contains the following solution scripts to tutorial exercises.
-
-  * `exercise_1.m`
-  * `exercise_2.m`
-  * `exercise_3.m`
-  * `exercise_4.m`
-  * `exercise_5.m`
-  * `exercise_6.m`
-  * `exercise_8.m`
-  * `exercise_9.m`
-  * `exercise_16.m`
-  * `exercise_17.m`
-  * `exercise_18.m`
-  * `exercise_19.m`
-  * `flatKleinDistanceMatrix.m`
-  * `flatTorusDistanceMatrix.m`
-  * `getDoubleTorusPoints.m`
-  * `projPlaneDistanceMatrix.m`
-
-See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
+The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files `pointsRange.mat` and `pointsTorusGrid.mat` which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
 
 
 
@@ -916,6 +856,18 @@ The projection of _X<sup>5</sup>(300,30)_ above shows a circle. It is called the
 
 
 ## Remarks 
+
+
+### Java heap size
+
+Depending on the size of your JavaPlex computations, you may need to increase the maximum Java heap size. This should not be necessary for the examples in this tutorial.
+
+The following command returns your maximum heap size in bytes.
+```matlab
+>> java.lang.Runtime.getRuntime.maxMemory
+ans = 130875392
+```
+My Matlab installation sets the limit to approximately 128 megabytes by default. To increase your limit to, say, 1.5 gigabytes, create a file named `java.opts` in your Matlab directory which contains the text `-Xmx1500m` and then restart Matlab. For more information, please see this link: http://www.mathworks.com/support/solutions/en/data/1-18I2C/.
 
 
 ### Matlab functions with JavaPlex commands
