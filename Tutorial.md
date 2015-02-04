@@ -30,10 +30,10 @@ ans = Java 1.5.0_13 with Apple Inc.   Java Hotspot(TM) Client VM mixed mode, sha
 
 JavaPlex requires version number 1.5 or higher.
 
-To install JavaPlex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.1.tar.gz`.
-Extract the zip file. The resulting folder should be called `matlab_examples`. 
+To install JavaPlex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.1.zip`.
+Extract the zip file. The resulting folder should be called `matlab_examples`; make sure you know the location of this folder and that it is not inside the zip file.
 
-Change directories in Matlab  to `matlab_examples`. Run the `load_javaplex.m` file. 
+In Matlab, change Matlab's "Current Folder" to the directory `matlab_examples` that you just extracted from the zip file. Run the `load_javaplex.m` file. 
 ```matlab
 >> load_javaplex
 ```
@@ -945,7 +945,7 @@ The Euler characteristic is 2 = 1 - 0 + 0 - 0 + 0 - 0 + 1, using the alternating
 It is possible to display the simplices in a stream, along with their filtration times. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file http://code.google.com/p/javaplex/source/browse/trunk/src/matlab/for_distribution/basic_examples/dump_example.m in the folder basic_examples.
 
 
-### Computing the bottleneck distance}
+### Computing the bottleneck distance
 
 It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m in the folder tutorial_examples.
 
