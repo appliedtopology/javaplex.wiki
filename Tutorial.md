@@ -545,7 +545,7 @@ We build the Vietoris-Rips stream.
 >> max_filtration_value = 0.9; 
 >> num_divisions = 100;
 ```
-Make sure you are in the directory `tutorial_examples` (you may need to enter the command ``cd tutorial_examples`), and then load the file `pointsTorusGrid.mat`. The matrix `pointsTorusGrid` appears in your Matlab workspace.
+Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsTorusGrid.mat`. The matrix `pointsTorusGrid` appears in your Matlab workspace.
 ```matlab
 >> load pointsTorusGrid.mat 
 >> point_cloud = pointsTorusGrid; 
