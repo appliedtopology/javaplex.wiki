@@ -416,6 +416,7 @@ We plot the points.
 >> figure
 >> scatter3(point_cloud(:,1), point_cloud(:,2), point_cloud(:,3), '.')
 >> axis equal
+>> view(60,40)
 ```
 
 _Sphere product example._ We select 1,000 points randomly from the unit torus _S<sup>1</sup> x S<sup>1</sup>_ in _R<sup>4</sup>_. The first input is the number of points, the second input is the dimension of each sphere, and the third input is the number of sphere factors.
