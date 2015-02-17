@@ -47,7 +47,7 @@ Your output should be the same except for the last several characters. Each time
 
 ### Accompanying files
 
-The folder [tutorial_examples](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples) contains Matlab scripts, such as [explicit_simplex_example.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/explicit_simplex_example.m) or [house_example.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/house_example.m), which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder [tutorial_examples](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples) also contains the Matlab data files [pointsRange.mat](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/pointsRange.mat) and [pointsTorusGrid.mat](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/pointsTorusGrid.mat) which are used in this tutorial. The folder [tutorial_solutions](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_solutions) contains the solution scripts, such as [exercise_1.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_solutions/exercise_1.m), for all of the tutorial exercises. See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
+The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files `pointsRange.mat` and `pointsTorusGrid.mat` which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
 
 
 
@@ -789,7 +789,7 @@ We now do an example with real data. The corresponding Matlab script is `image_p
 
 In _On the nonlinear statistics of range image patches_ (Adams and Carlsson 2009), we study a space of range image patches drawn from the Brown database (Lee et al. 2003). A range image is like an optical image, except that each pixel contains a distance instead of a grayscale value. Our space contains high-contrast, normalized, _5 x 5_ pixel patches. We write each _5 x 5_ patch as a vector with 25 coordinates and think of our patches as point cloud data in _R<sup>25</sup>_. We select from this space the 30% densest vectors, based on a density estimator called _p<sub>300</sub>_ (see Appendix [Dense core subsets](#wiki-Dense core subsets)). In Adams and Carlsson (2009) this dense core subset is denoted _X<sup>5</sup>(300,30)_, and it contains 15,000 points. In the next example we verify a result from Adams and Carlsson (2009): _X<sup>5</sup>(300,30)_ has the topology of a circle. 
 
-Load the file `pointsRange.mat`. The matrix `pointsRange` appears in your Matlab workspace.
+Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsRange.mat`. The matrix `pointsRange` appears in your Matlab workspace.
 ```matlab
 >> load pointsRange.mat 
 >> size(pointsRange)  
@@ -896,12 +896,12 @@ The Euler characteristic is 2 = 1 - 0 + 0 - 0 + 0 - 0 + 1, using the alternating
 
 
 ### Displaying the simplices in a stream
-It is possible to display the simplices in a stream, along with their filtration times. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file [dump_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/dump_example.m) in the folder basic_examples.
+It is possible to display the simplices in a stream, along with their filtration times. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file [dump_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/dump_example.m) in the folder `basic_examples`.
 
 
 ### Computing the bottleneck distance
 
-It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m in the folder tutorial_examples.
+It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file [bottleneck_distance_example.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m) in the folder `tutorial_examples`.
 
 
 ## <a name="Dense core subsets "/> Appendix: Dense core subsets 
