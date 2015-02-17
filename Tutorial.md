@@ -81,9 +81,9 @@ Persistent homology depends heavily on functoriality: for _t ≤ s_, the inclusi
 
 
 
-## <a name="Explicit simplex streams "/> Explicit simplex streams 
+## <a name="explicit-simplex-streams"></a>Explicit simplex streams 
 
-In JavaPlex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. The class `ExplicitSimplexStream` allows one to build a simplicial complex from scratch. In Section [Streams from point cloud data](#wiki-Streams from point cloud data) we will learn about other automated methods of generating simplicial complexes; namely the Vietoris-Rips, witness, and lazy witness constructions. 
+In JavaPlex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. The class `ExplicitSimplexStream` allows one to build a simplicial complex from scratch. In Section [Streams from point cloud data](#streams-from-point-cloud-data) we will learn about other automated methods of generating simplicial complexes; namely the Vietoris-Rips, witness, and lazy witness constructions. 
 
 
 ### Computing homology
@@ -197,7 +197,7 @@ Try computing a representative cycle for each barcode.
 ```
 We don't display the output from this command in the tutorial, because the representative 9-cycle is very long and contains all eleven 9-simplices.
 
-See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
+See Appendix [Exercise solutions](#exercise solutions) for exercise solutions.
 
 _Exercise 1_: 
 Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers. _Hint: You will need at least 7 vertices (Hatcher 2002, page 107). We recommend using a_ _3x3_ _grid of 9 vertices_. 
@@ -210,7 +210,7 @@ Build a simplicial complex homeomorphic to the projective plane. Find its Betti 
 
 
 
-### <a name="Computing persistent homology"/> Computing persistent homology
+### <a name="computing-persistent-homology"></a>Computing persistent homology
 Let's build a stream with nontrivial filtration times. If your filtration times are not all integers, then please see the remark at the end of this section.
 
 _House example._ The Matlab script corresponding to this section is `house_example.m`.
@@ -343,9 +343,9 @@ _Remark._ If you want to use filtration times that are not integers, then you fi
 
 ## Point cloud data 
 
-A point cloud is a finite metric space, that is, a finite set of points equipped with a notion of distance. One can create a Euclidean metric space by specifying the coordinates of points in Euclidean space, or one can create an explicit metric space by specifying all pairwise distances between points. In Section [Streams from point cloud data](#wiki-Streams from point cloud data) we will learn how to build streams from point cloud data. 
+A point cloud is a finite metric space, that is, a finite set of points equipped with a notion of distance. One can create a Euclidean metric space by specifying the coordinates of points in Euclidean space, or one can create an explicit metric space by specifying all pairwise distances between points. In Section [Streams from point cloud data](#streams-from-point-cloud-data) we will learn how to build streams from point cloud data. 
 
-### <a name="Euclidean metric spaces"/> Euclidean metric spaces
+### <a name="euclidean-metric-spaces"></a>Euclidean metric spaces
  The Matlab script corresponding to this section is `pointcloud_examples.m`. 
 
 _House example._ Let's give Euclidean coordinates to the points of our house.
@@ -431,7 +431,7 @@ Plotting the third and fourth coordinates of each point shows a circle _S<sup>1<
 ```
 
 
-### <a name="Explicit metric spaces"/> Explicit metric spaces
+### <a name="explicit-metric-spaces"></a>Explicit metric spaces
 We can also create a metric space from a distance matrix using the method `ExplicitMetricSpace`. For a point cloud in Euclidean space, this method is generally less convenient than the command `EuclideanMetricSpace`. However, method `ExplicitMetricSpace` can be used for a point cloud in an arbitrary (perhaps non-Euclidean) metric space. 
 
 The Matlab script corresponding to this section is `explicit_metric_space.m`. 
@@ -469,27 +469,27 @@ One way to produce a torus is to take a square _[0, 1] x [0, 1]_ and then identi
 
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat torus. Create an explicit metric space from this distance matrix.
 
-This exercise is continued by an exercise in Section [Lazy witness streams](#wiki-Lazy witness streams).
+This exercise is continued by an exercise in Section [Lazy witness streams](#lazy-witness-streams).
 
 _Exercise 5_:
 One way to produce a Klein bottle is to take a square _[0, 1] x [0, 1]_ and then identify opposite edges, with the left and right sides identified with a twist. This is called a flat Klein bottle. More explicitly, the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, 1 - y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_, is a flat Klein bottle. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat Klein bottle. For example, in the induced metric on the flat Klein bottle, the distance between _(0, 4/10)_ and _(1, 6/10)_ is zero, since these two points are identified. The distance between _(1/10, 4/10)_ and _(9/10, 6/10)_ is _2/10_, by passing through the point _(0, 4/10) ~ (1, 6/10)_.
 
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat Klein bottle. Create an explicit metric space from this distance matrix.
 
-This exercise is continued by an exercise in Section [Lazy witness streams](#wiki-Lazy witness streams).
+This exercise is continued by an exercise in Section [Lazy witness streams](#lazy-witness-streams).
 
 _Exercise 6_:
 One way to produce a projective plane is to take the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then identify antipodal points. More explicitly, the quotient space (_S<sup>2</sup>_ / (_x_ ~ _-x_) is a projective plane. The Euclidean metric on _S<sup>2</sup>_ induces a metric on the projective plane.
 
 Write a Matlab script or function that selects 1,000 random points from the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the projective plane. Create an explicit metric space from this distance matrix. 
 
-This exercise is continued by an exercise in Section [Lazy witness streams](#wiki-Lazy witness streams). 
+This exercise is continued by an exercise in Section [Lazy witness streams](#lazy-witness-streams). 
 
 
 
 
-## <a name="Streams from point cloud data"/> Streams from point cloud data
-In Section [Explicit simplex streams](#wiki-Explicit simplex streams) we built streams explicitly, or by hand. In this section we construct streams from a point cloud _Z_. We build Vietoris-Rips, witness, and lazy witness streams. See de Silva and Carlsson (2004) for additional information. 
+## <a name="streams-from-point-cloud-data"></a>Streams from point cloud data
+In Section [Explicit simplex streams](#explicit-simplex-streams) we built streams explicitly, or by hand. In this section we construct streams from a point cloud _Z_. We build Vietoris-Rips, witness, and lazy witness streams. See de Silva and Carlsson (2004) for additional information. 
 
 The Vietoris-Rips, witness, and lazy witness streams all take three of the same inputs: the maximum dimension _d<sub>max</sub>_, the maximum filtration time _t<sub>max</sub>_, and the number of divisions _N_. These inputs allow the user to limit the size of the constructed stream, for computational efficiency. No simplices above dimension _d<sub>max</sub>_ are included. The persistent homology of the resulting stream can be calculated only up to dimension _d<sub>max</sub> - 1_ (do you see why?). Also, instead of computing complex _X(t)_ for all _t ≥ 0_, we only compute _X(t)_ for _t_ in _{0, t<sub>max</sub>/(N-1), 2t<sub>max</sub>/(N-1), 3t<sub>max</sub>/(N-1), ..., (N-2)t<sub>max</sub>/(N-1), t<sub>max</sub> }_.
 
@@ -498,7 +498,7 @@ The number of divisions _N_ is an optional input. If this input parameter is not
 When working with a new dataset, don't choose _d<sub>max</sub>_ and _t<sub>max</sub>_ too large initially. First get a feel for how fast the simplicial complexes are growing, and then raise _d<sub>max</sub>_ and _t<sub>max</sub>_ nearer to the computational limits. If you ever choose _d<sub>max</sub>_ or _t<sub>max</sub>_ too large and Matlab seems to be running forever, pressing the `control` and `c` buttons simultaneously may halt the computation. 
 
 
-### <a name="Vietoris-Rips streams"/> Vietoris-Rips streams
+### <a name="vietoris-rips-streams"></a>Vietoris-Rips streams
 Let _d(-,-)_ denote the distance between two points in metric space _Z_. A natural stream to build is the Vietoris-Rips stream. The complex _VR(Z,t)_ is defined as follows: 
 
   * the vertex set is _Z_.
@@ -509,7 +509,7 @@ Note that _VR(Z,t)_ is a subcomplex of _VR(Z,s)_ whenever _t ≤ s_, so the Viet
 
 The Matlab script corresponding to this section is `rips_example.m`. 
 
-_House example._ Let's build a Vietoris-Rips stream from the house point cloud in Section [Euclidean metric spaces](#wiki-Euclidean metric spaces). Note this stream is different than the explicit house stream we built in Section [Computing persistent homology](#wiki-Computing persistent homology).
+_House example._ Let's build a Vietoris-Rips stream from the house point cloud in Section [Euclidean metric spaces](#euclidean-metric-spaces). Note this stream is different than the explicit house stream we built in Section [Computing persistent homology](#computing-persistent-homology).
 ```matlab
 >> max_dimension = 3; 
 >> max_filtration_value = 4; 
@@ -600,12 +600,12 @@ Find a planar dataset _Z_ and a filtration value _t_ such that _VR(Z,t)_ has non
 
 
 
-### <a name="Landmark selection"/> Landmark selection
+### <a name="landmark-selection"></a>Landmark selection
 For larger datasets, if we include every data point as a vertex, as in the Vietoris-Rips construction, our streams will quickly contain too many simplices for efficient computation. The witness stream and the lazy witness stream address this problem. In building these streams, we select a subset _L_ of _Z_, called landmark points, as the only vertices. All data points in _Z_ help serve as witnesses for the inclusion of higher dimensional simplices. 
 
 There are two common methods for selecting landmark points. The first is to choose the landmarks _L_ randomly from point cloud _Z_. The second is a greedy inductive selection process called sequential maxmin. In sequential maxmin, the first landmark is picked randomly from _Z_. Inductively, if _L<sub>i-1</sub>_ is the set of the first _i-1_ landmarks, then let the _i_-th landmark be the point of _Z_ which maximizes the function _z -> d(z, L<sub>i-1</sub>)_, where _d(z, L<sub>i-1</sub>)_ is the distance between the point _z_ and the set _L<sub>i-1</sub>_. 
 
-Landmarks chosen using sequential maxmin tend to cover the dataset and to be spread apart from each other. A disadvantage is that outlier points tend to be selected. However, outlier points are less of an issue if one first takes dense core subsets as in Appendix [Dense core subsets](#wiki-Dense core subsets). Sequential maxmin landmarks are used by Adams and Carlsson (2009) and Carlsson et al. (2008). 
+Landmarks chosen using sequential maxmin tend to cover the dataset and to be spread apart from each other. A disadvantage is that outlier points tend to be selected. However, outlier points are less of an issue if one first takes dense core subsets as in Appendix [Dense core subsets](#dense-core-subsets). Sequential maxmin landmarks are used by Adams and Carlsson (2009) and Carlsson et al. (2008). 
 
 The Matlab script corresponding to this section is `landmark_example.m`.
 
@@ -650,7 +650,7 @@ _Remark._ We can select landmark points not only from Euclidean point clouds but
 Given point cloud _Z_ and landmark subset _L_, we define _R = max<sub>z in Z</sub>{d(z,L)}_. Number _R_ reflects how finely the landmarks cover the dataset. We often use it as a guide for selecting the maximum filtration value _t<sub>max</sub>_ for a witness or lazy witness stream. 
 
 _Exercise 10_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
 
 _Exercise 11_:
 Let _Z_ be a point cloud and _L_ a landmark subset. Show that if _L_ is chosen via sequential maxmin, then for any _l<sub>i</sub> ,l<sub>j</sub>_ in _L_, we have _d(l<sub>i</sub> ,l<sub>j</sub>)_ ≥ _R_. 
@@ -666,7 +666,7 @@ Suppose we are given a point cloud _Z_ and landmark subset _L_. Let _m<sub>k</su
 Note that _W(Z,L,t)_ is a subcomplex of _W(Z,L,s)_ whenever _t ≤ s_. Note that a landmark point can serve as a witness point. 
 
 _Exercise 12_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 
 The Matlab script corresponding to this section is `witness_example.m`.
@@ -681,7 +681,7 @@ _Torus example._ Let's build a witness stream instance for 10,000 random points 
 >> point_cloud = examples.PointCloudExamples.getRandomSphereProductPoints(num_points, 1, 2);
 >> landmark_selector = api.Plex4.createMaxMinSelector(point_cloud, num_landmark_points);
 ```
-The next command returns the landmark covering measure _R_ from Section [Landmark selection](#wiki-Landmark selection).  Often the value for _t<sub>max</sub>_ is chosen in proportion to _R_.
+The next command returns the landmark covering measure _R_ from Section [Landmark selection](#landmark-selection).  Often the value for _t<sub>max</sub>_ is chosen in proportion to _R_.
 ```matlab
 >> R = landmark_selector.getMaxDistanceFromPointsToLandmarks() 
 R = 0.7033          # Generally close to 0.7 
@@ -710,10 +710,10 @@ The file `witnessTorus.png` is saved to your current directory.
 
 The idea of persistent homology is that long intervals should correspond to real topological features, whereas short intervals are considered to be noise. The plot above shows that for a long range, the torus numbers _Betti<sub>0</sub> = 1_, _Betti<sub>1</sub> = 2_, _Betti<sub>2</sub> = 1_ are obtained. Your plot should contain a similar range. 
 
-The witness stream above contains approximately 2,000 simplices, fewer than the approximately 80,000 simplices in the Vietoris-Rips stream from the torus example in Section [Vietoris-Rips streams](#wiki-Vietoris-Rips streams). This is despite the fact that we started with a point cloud of 100,000 points in the witness case, but of only 400 points in the Vietoris-Rips case. This supports our belief that the witness stream returns good results at lower computational expense. 
+The witness stream above contains approximately 2,000 simplices, fewer than the approximately 80,000 simplices in the Vietoris-Rips stream from the torus example in Section [Vietoris-Rips streams](#vietoris-rips-streams). This is despite the fact that we started with a point cloud of 100,000 points in the witness case, but of only 400 points in the Vietoris-Rips case. This supports our belief that the witness stream returns good results at lower computational expense. 
 
 
-### <a name="Lazy witness streams"/> Lazy witness streams
+### <a name="lazy-witness-streams"></a>Lazy witness streams
 A lazy witness stream is similar to a witness stream. However, there is an extra parameter _v_, typically chosen to be 0, 1, or 2, which helps determine how the lazy witness complexes _LW<sub>v</sub>(Z,L,t)_ are constructed. See de Silva and Carlsson (2004) for more information. 
 
 Suppose we are given a point cloud _Z_, landmark subset _L_, and natural number parameter _v_. If _v = 0_, let _m(z) = 0_ for all _z_ in _Z_. If _v > 0_, let _m(z)_ be the distance from _z_ to the _v_-th closest landmark point. The lazy witness complex _LW<sub>v</sub>(Z,L,t)_ is defined as follows.
@@ -725,7 +725,7 @@ Suppose we are given a point cloud _Z_, landmark subset _L_, and natural number 
 Note that _LW<sub>v</sub>(Z,L,t)_ is a subcomplex of _LW<sub>v</sub>(Z,L,s)_ whenever _t ≤ s_. The adjective _lazy_ refers to the fact that the lazy witness complex is a flag complex: since the 1-skeleton determines all higher dimensional simplices, less computation is involved. 
 
 _Exercise 13_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 _Exercise 14_:
 Repeat the above exercise with _v = 0_ and with _v = 2_. 
@@ -769,13 +769,13 @@ The file `lazySphere.png` is saved to your current directory.
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazySphere.png)
 
 _Exercise 16_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus. 
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus. 
 
 _Exercise 17_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a flat Klein bottle. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a Klein bottle, over _Z/2Z_ and _Z/3Z_ coefficients.
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat Klein bottle. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a Klein bottle, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Exercise 18_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a projective plane. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a projective plane, over _Z/2Z_ and _Z/3Z_ coefficients.
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a projective plane. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a projective plane, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Exercise 19_:
 Sample points from an embedding of a double torus, that is, a surface of genus two, in _R<sup>3</sup>_. Build a lazy witness stream on this Euclidean metric space. Confirm the barcodes match the homology of a double torus. Choosing suitable parameters will not be easy.
@@ -783,11 +783,11 @@ Sample points from an embedding of a double torus, that is, a surface of genus t
 
 
 
-## <a name="Example with real data"/> Example with real data 
+## <a name="example-with-real-data"></a>Example with real data 
 
 We now do an example with real data. The corresponding Matlab script is `image_patch_examples.m`, and it relies on the files `pointsRange.mat` and `dct.m`. 
 
-In _On the nonlinear statistics of range image patches_ (Adams and Carlsson 2009), we study a space of range image patches drawn from the Brown database (Lee et al. 2003). A range image is like an optical image, except that each pixel contains a distance instead of a grayscale value. Our space contains high-contrast, normalized, _5 x 5_ pixel patches. We write each _5 x 5_ patch as a vector with 25 coordinates and think of our patches as point cloud data in _R<sup>25</sup>_. We select from this space the 30% densest vectors, based on a density estimator called _p<sub>300</sub>_ (see Appendix [Dense core subsets](#wiki-Dense core subsets)). In Adams and Carlsson (2009) this dense core subset is denoted _X<sup>5</sup>(300,30)_, and it contains 15,000 points. In the next example we verify a result from Adams and Carlsson (2009): _X<sup>5</sup>(300,30)_ has the topology of a circle. 
+In _On the nonlinear statistics of range image patches_ (Adams and Carlsson 2009), we study a space of range image patches drawn from the Brown database (Lee et al. 2003). A range image is like an optical image, except that each pixel contains a distance instead of a grayscale value. Our space contains high-contrast, normalized, _5 x 5_ pixel patches. We write each _5 x 5_ patch as a vector with 25 coordinates and think of our patches as point cloud data in _R<sup>25</sup>_. We select from this space the 30% densest vectors, based on a density estimator called _p<sub>300</sub>_ (see Appendix [Dense core subsets](#dense-core-subsets)). In Adams and Carlsson (2009) this dense core subset is denoted _X<sup>5</sup>(300,30)_, and it contains 15,000 points. In the next example we verify a result from Adams and Carlsson (2009): _X<sup>5</sup>(300,30)_ has the topology of a circle. 
 
 Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsRange.mat`. The matrix `pointsRange` appears in your Matlab workspace.
 ```matlab
@@ -904,9 +904,9 @@ It is possible to display the simplices in a stream, along with their filtration
 It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file [bottleneck_distance_example.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m) in the folder `tutorial_examples`.
 
 
-## <a name="Dense core subsets "/> Appendix: Dense core subsets 
+## <a name="dense-core-subsets"></a>Appendix: Dense core subsets 
 
-A core subset of a dataset is a collection of the densest points, such as _X<sup>5</sup>(300,30)_ in Section [Example with real data](#wiki-Example with real data). Since there are many density estimators, and since we can choose any number of the densest points, a dataset has a variety of core subsets. In this appendix we discuss how to create core subsets. 
+A core subset of a dataset is a collection of the densest points, such as _X<sup>5</sup>(300,30)_ in Section [Example with real data](#example-with-real-data). Since there are many density estimators, and since we can choose any number of the densest points, a dataset has a variety of core subsets. In this appendix we discuss how to create core subsets. 
 
 Real datasets can be very noisy, and outlier points can significantly alter the computed topology. Therefore, instead of trying to approximate the topology of an entire dataset, we often proceed as follows. We create a family of core subsets and identify their topologies. Looking at a variety of core subsets can give a good picture of the entire dataset. 
 
@@ -1039,7 +1039,7 @@ _Solution_:
 See the Matlab script `exercise_9.m` for a solution. Our planar dataset is 14 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is homeomorphic to the 6-sphere. It has 14 vertices because it is obtained by suspending the 0-sphere six times, for a total of _2 + (6 x 2) = 14_ vertices.
 
 _Exercise 10_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
 
 _Solution_:
 _L_ is the set _{(1, 0), (0, 3), (-1, 0)}_.
@@ -1055,13 +1055,13 @@ _d(l<sub>j</sub> , L<sub>j-1</sub>)_ ≤ _d(l<sub>j</sub> , l<sub>i</sub>)_ = _d
 This contradicts the fact that landmark _l<sub>j</sub>_ was chosen at the _j_-th step of sequential maxmin. Hence, it must be the case that _d(l<sub>i</sub> , l<sub>j</sub>)_ ≥ _R_.
 
 _Exercise 12_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
 
 _Solution_:
 The edge between _(1, 0)_ and _(0, 3)_ has filtration time zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration time zero.
 
 _Exercise 13_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#wiki-Euclidean metric spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 _Solution_:
 The edge between _(1, 0)_ and _(0, 3)_ has filtration time _2-√2_. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration time _√2_, which is when the edge between _(1, 0)_ and _(-1, 0)_ appears.
@@ -1081,19 +1081,19 @@ _Solution_:
 This follows from the definition of the witness stream and the definition of the lazy witness stream for _v = 2_.
 
 _Exercise 16_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus.
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus.
 
 _Solution_:
 See the Matlab script `exercise_16.m` and the Matlab function `flatTorusDistanceMatrix.m` for a solution.
 
 _Exercise 17_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a flat Klein bottle. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a Klein bottle, over _Z/2Z_ and _Z/3Z_ coefficients.
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat Klein bottle. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a Klein bottle, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Solution_:
 See the Matlab script `exercise_17.m` and the Matlab function `flatKleinDistanceMatrix.m` for a solution.
 
 _Exercise 18_:
-In an exercise in Section [Explicit metric spaces](#wiki-Explicit metric spaces) you created an explicit metric space for 1,000 random points on a projective plane. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a projective plane, over _Z/2Z_ and _Z/3Z_ coefficients.
+In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a projective plane. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a projective plane, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Solution_:
 See the Matlab script `exercise_18.m` and the Matlab function `projPlaneDistanceMatrix.m` for a solution.
