@@ -839,8 +839,9 @@ Two of the DCT basis vectors are horizontal and linear gradients.
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/linearGrad.png)
 We plot the projection of `pointsRangeDct` onto the linear gradient DCT basis vectors.
 ```matlab
+>> figure
 >> scatter(pointsRangeDct(:,1), pointsRangeDct(:,5), '.') 
-axis square
+>> axis square
 ```
 
 
