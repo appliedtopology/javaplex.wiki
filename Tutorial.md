@@ -974,7 +974,7 @@ _Note:_ As its name suggests, the m-file `kDensitySlow.m` is not the most effici
 
 
 
-## Appendix: Exercise solutions # {#exercise-solutions}
+## <a name="exercise-solutions"></a>Appendix: Exercise solutions
 
 Several exercise solutions are accompanied by Matlab scripts, which are available in the folder `tutorial_solutions`.
 
