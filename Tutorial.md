@@ -47,7 +47,7 @@ Your output should be the same except for the last several characters. Each time
 
 ### Accompanying files
 
-The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files `pointsRange.mat` and `pointsTorusGrid.mat` which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#wiki-Exercise solutions) for exercise solutions.
+The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files `pointsRange.mat` and `pointsTorusGrid.mat` which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
 
 
 
@@ -974,7 +974,7 @@ _Note:_ As its name suggests, the m-file `kDensitySlow.m` is not the most effici
 
 
 
-## <a name="Exercise solutions"/> Appendix: Exercise solutions
+## Appendix: Exercise solutions # {#exercise-solutions}
 
 Several exercise solutions are accompanied by Matlab scripts, which are available in the folder `tutorial_solutions`.
 
