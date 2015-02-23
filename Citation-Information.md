@@ -5,7 +5,7 @@ To cite JavaPlex, please use one of the following `bibtex` entries. If the `url`
     author = {Tausz, Andrew and Vejdemo-Johansson, Mikael and Adams, Henry},
     title = {JavaPlex: A research software package for persistent (co)homology},
     year = {2011},
-    howpublished = "Software available at \url{http://javaplex.github.io/}"
+    howpublished = "Software available at \url{http://appliedtopology.github.io/javaplex/}"
 }
 ```
 
