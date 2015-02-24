@@ -1125,6 +1125,6 @@ A. Hatcher. _Algebraic Topology_. Cambridge University Press, Cambridge, 2002.
 
 A. B. Lee, K. S. Pedersen, and D. Mumford. The nonlinear statistics of high-contrast patches in natural images. _Int. J. Comput. Vision_, 54:83-103, 2003.
 
-A. Tausz, M. Vejdemo-Johansson, and H. Adams. JavaPlex: A research software package for persistent (co)homology. In H. Hong and C. Yap, editors, _Proceedings of ICMS 2014_, Lecture Notes in Computer Science 8592, 129-136, 2014.
+A. Tausz, M. Vejdemo-Johansson, and H. Adams. JavaPlex: A research software package for persistent (co)homology. In H. Hong and C. Yap, editors, _Proceedings of ICMS 2014_, Lecture Notes in Computer Science 8592, 129-136, 2014. Software available at http://appliedtopology.github.io/javaplex/
 
 A. Zomorodian and G. Carlsson. Computing persistent homology. _Discrete Comput. Geom_., 33:249-274, 2005.

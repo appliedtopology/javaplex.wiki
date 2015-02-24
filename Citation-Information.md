@@ -24,6 +24,5 @@ If you do not wish to rely on this dependency, you may use the following:
      series = {Lecture Notes in Computer Science 8592}, 
      year = {2014},
      pages = {129-136},
-     note = {Software available at \url{http://appliedtopology.github.io/javaplex/}}
 }
 ```
