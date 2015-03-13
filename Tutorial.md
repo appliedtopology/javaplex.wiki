@@ -47,7 +47,7 @@ Your output should be the same except for the last several characters. Each time
 
 ### Accompanying files
 
-The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files `pointsRange.mat` and `pointsTorusGrid.mat` which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
+The folder `tutorial_examples` contains Matlab scripts, such as `explicit_simplex_example.m` or `house_example.m`, which list all of the commands in this tutorial. This means that you don't need to type in each command individually. The folder `tutorial_examples` also contains the Matlab data files, such as `pointsRange.mat` or `pointsTorusGrid.mat`, which are used in this tutorial. The folder `tutorial_solutions` contains the solution scripts, such as `exercise_1.m`, for all of the tutorial exercises. See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
 
 
 
@@ -783,9 +783,14 @@ Sample points from an embedding of a double torus, that is, a surface of genus t
 
 
 
-## <a name="example-with-real-data"></a>Example with real data 
+## <a name="example-with-real-data"></a>Examples with real data 
 
-We now do an example with real data. The corresponding Matlab script is `image_patch_examples.m`, and it relies on the files `pointsRange.mat` and `dct.m`. 
+We now do two examples with real data; a data set of range image patches, and a data set of optical image patches.
+
+
+### Range image patches
+
+The corresponding Matlab script is `range_image_example.m`, and it relies on the files `pointsRange.mat` and `dct.m`. 
 
 In _On the nonlinear statistics of range image patches_ (Adams and Carlsson 2009), we study a space of range image patches drawn from the Brown database (Lee et al. 2003). A range image is like an optical image, except that each pixel contains a distance instead of a grayscale value. Our space contains high-contrast, normalized, _5 x 5_ pixel patches. We write each _5 x 5_ patch as a vector with 25 coordinates and think of our patches as point cloud data in _R<sup>25</sup>_. We select from this space the 30% densest vectors, based on a density estimator called _p<sub>300</sub>_ (see Appendix [Dense core subsets](#dense-core-subsets)). In Adams and Carlsson (2009) this dense core subset is denoted _X<sup>5</sup>(300,30)_, and it contains 15,000 points. In the next example we verify a result from Adams and Carlsson (2009): _X<sup>5</sup>(300,30)_ has the topology of a circle. 
 
@@ -837,6 +842,7 @@ Our _5 x 5_ normalized patches are currently in the pixel basis: every coordinat
 Two of the DCT basis vectors are horizontal and linear gradients.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/linearGrad.png)
+
 We plot the projection of `pointsRangeDct` onto the linear gradient DCT basis vectors.
 ```matlab
 >> figure
@@ -844,16 +850,130 @@ We plot the projection of `pointsRangeDct` onto the linear gradient DCT basis ve
 >> axis square
 ```
 
-
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/r5k300c30.png)
 Projection of _X<sup>5</sup>(300,30)_
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/primaryCircle.png)
 Range primary circle
 
-
 The projection of _X<sup>5</sup>(300,30)_ above shows a circle. It is called the range primary circle and is parameterized as shown above.
 
+
+### Optical image patches
+
+The corresponding Matlab script is `optical_image_example.m`, and it relies on the files `pointsOpticalDct_k300.mat` and `pointsOpticalDct_k15.mat`.
+
+The optical image database collected by (van Hateren and van der Schaaf 1998) contains black and white digital photographs from a variety of indoor and outdoor scenes. Lee et al. (2003) study _3 x 3_ patches from these images, and Carlsson et al. (2008) continue the analysis of image patches using persistent homology. Carlsson et al. (2008) begin with a large collection of high-contrast, normalized _3 x 3_ pixel patches, each thought of as a point in _R<sup>9</sup>_. They change to the Discrete Cosine Transform (DCT) basis, which maps the patches to the unit sphere _S<sup>7</sup>_ in _R<sup>8</sup>_. They select from this space the 30% densest vectors, based first on the density estimator _p<sub>300</sub>_ (see Appendix [Dense core subsets](#dense-core-subsets)), and next based on the density estimator _p<sub>15</sub>_. In Carlsson et al. (2008) these dense core subset are denoted _X(300,30)_ and _X(15,30)_, and they contain 15,000 points. In the next example we verify two results from Carlsson et al. (2008): _X(300,30)_ has the topology of a circle, and _X(15,30)_ has the topology of a three circle model.
+
+Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsOpticalDct_k300.mat`. The matrix `pointsOpticalDct_k300` appears in your Matlab workspace.
+```matlab
+>> load pointsOpticalDct_k300 
+>> size(pointsOpticalDct_k300)  
+ans = 15000     8          # 15000 points in dimension 8
+```
+Matrix `pointsOpticalDct_k300` is in fact _X(300,30)_: each of its rows is a vector in _R<sup>8</sup>_.
+
+We pick 50 sequential maxmin landmark points, we find the value of _R_, and we build the lazy witness stream with parameter _v = 1_. 
+
+```matlab
+>> max_dimension = 3; 
+>> num_landmark_points = 50; 
+>> nu = 1; 
+>> num_divisions = 500; 
+
+>> landmark_selector = api.Plex4.createMaxMinSelector(pointsOpticalDct_k300, num_landmark_points); 
+>> R = landmark_selector.getMaxDistanceFromPointsToLandmarks()  
+R = 0.5919          
+>> max_filtration_value = R / 4; 
+>> stream = streams.impl.LazyWitnessStream(landmark_selector.getUnderlyingMetricSpace(), landmark_selector, max_dimension, max_filtration_value, nu, num_divisions);  
+>> stream.finalizeStream() 
+>> num_simplices = stream.getSize() 
+num_simplices = 2351          
+
+>> persistence = api.Plex4.getModularSimplicialAlgorithm(max_dimension, 2);
+>> intervals = persistence.computeIntervals(stream); 
+
+>> options.filename = 'lazyOpticalDct-k300';
+>> options.max_filtration_value = max_filtration_value;
+>> options.max_dimension = max_dimension - 1;
+>> plot_barcodes(intervals, options);
+```
+The file `lazyOpticalDct-k300.png` is saved to your current directory.
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazyOpticalDct-k300.png)
+Betti intervals for the lazy witness complex built from _X(300,30)_
+
+The plots above show that for a long range, the circle Betti numbers _Betti<sub>0</sub> = Betti<sub>1</sub> = 1_ are obtained. Your plot should contain a similar range. This is good evidence that the core subset _X(300,30)_ is well-approximated by a circle. 
+
+We plot the projection of `pointsOpticalDct_k300` onto the linear gradient DCT basis vectors.
+```matlab
+>> figure
+>> scatter(pointsOpticalDct_k300(:,1), pointsOpticalDct_k300(:,2), '.') 
+>> axis square
+```
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/nk300c30.png)
+Projection of _X(300,30)_
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/primaryCircle.png)
+Optical primary circle
+
+The projection of _X(300,30)_ above shows a circle. It is called the optical primary circle and is parameterized as shown above.
+
+We next analyze the core subset _X(15,30)_. Load the file `pointsOpticalDct_k15.mat`. The matrix `pointsOpticalDct_k15` appears in your Matlab workspace.
+```matlab
+>> load pointsOpticalDct_k15 
+>> size(pointsOpticalDct_k15)  
+ans = 15000     8          # 15000 points in dimension 8
+```
+Matrix `pointsOpticalDct_k15` is in fact _X(15,30)_: each of its rows is a vector in _R<sup>8</sup>_.
+
+We pick 50 sequential maxmin landmark points, we find the value of _R_, and we build the lazy witness stream with parameter _v = 1_. 
+
+```matlab
+>> max_dimension = 3; 
+>> num_landmark_points = 50; 
+>> nu = 1; 
+>> num_divisions = 500; 
+
+>> landmark_selector = api.Plex4.createMaxMinSelector(pointsOpticalDct_k15, num_landmark_points); 
+>> R = landmark_selector.getMaxDistanceFromPointsToLandmarks()  
+R = 0.6554          
+>> max_filtration_value = R / 4; 
+>> stream = streams.impl.LazyWitnessStream(landmark_selector.getUnderlyingMetricSpace(), landmark_selector, max_dimension, max_filtration_value, nu, num_divisions);  
+>> stream.finalizeStream() 
+>> num_simplices = stream.getSize() 
+num_simplices = 1570          
+
+>> persistence = api.Plex4.getModularSimplicialAlgorithm(max_dimension, 2);
+>> intervals = persistence.computeIntervals(stream); 
+
+>> options.filename = 'lazyOpticalDct-k15';
+>> options.max_filtration_value = max_filtration_value;
+>> options.max_dimension = max_dimension - 1;
+>> plot_barcodes(intervals, options);
+```
+The file `lazyOpticalDct-k15.png` is saved to your current directory.
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazyOpticalDct-k15.png)
+Betti intervals for the lazy witness complex built from _X(15,30)_
+
+The plots above show that for a long range, the Betti numbers _Betti<sub>0</sub> = 1_ and _Betti<sub>1</sub> = 5_ are obtained. Your plot should contain a similar range. This is good evidence that the core subset _X(15,30)_ is well-approximated by a connected space with five loops. 
+
+We plot the projection of `pointsOpticalDct_k15` onto the linear gradient DCT basis vectors.
+```matlab
+>> figure
+>> scatter(pointsOpticalDct_k15(:,1), pointsOpticalDct_k15(:,2), '.') 
+>> axis square
+```
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/nk15c30.png)
+Projection of _X(15,30)_
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/threeCircle.eps)
+Three circle model
+
+The top figure is a projection of _X(15,30)_. The space _X(15,30)_ is parameterized by the three circle model shown in the lower figure. The solid outer circle in the three circle model is the primary circle and contains linear gradients. The dotted and dashed inner circles are the horizontal and vertical secondary circles which contain quadratic gradients. Each secondary circle intersects the primary circle twice, but the secondary circles do not intersect each other; this results in a connected space with _Betti<sub>1</sub> = 5_. The primary circle reflects nature's preference for linear gradients in all directions, and the secondary circles reflect nature's preference for the horizontal and vertical directions.
 
 
 
@@ -873,6 +993,7 @@ My Matlab installation sets the limit to approximately 128 megabytes by default.
 
 
 ### Matlab functions with JavaPlex commands
+
 Writing Matlab functions is very useful. In order to include JavaPlex commands in an m-file function, include the command `import edu.stanford.math.plex4.*;` as the second line of the function --  that is, as the first line underneath the function header. We include the m-file `eulerCharacteristic.m` as an example Matlab function.
 
 _Euler characteristic example._
@@ -1126,5 +1247,7 @@ A. Hatcher. _Algebraic Topology_. Cambridge University Press, Cambridge, 2002.
 A. B. Lee, K. S. Pedersen, and D. Mumford. The nonlinear statistics of high-contrast patches in natural images. _Int. J. Comput. Vision_, 54:83-103, 2003.
 
 A. Tausz, M. Vejdemo-Johansson, and H. Adams. JavaPlex: A research software package for persistent (co)homology. In H. Hong and C. Yap, editors, _Proceedings of ICMS 2014_, Lecture Notes in Computer Science 8592, 129-136, 2014. Software available at http://appliedtopology.github.io/javaplex/
+
+J. H. van Hateren and A. van der Schaaf. Independent component filters of natural images compared with simple cells in primary visual cortex. _Proc. R. Soc. Lond. B_, 265:359-366, 1998.
 
 A. Zomorodian and G. Carlsson. Computing persistent homology. _Discrete Comput. Geom_., 33:249-274, 2005.
