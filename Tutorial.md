@@ -970,7 +970,7 @@ We plot the projection of `pointsOpticalDct_k15` onto the linear gradient DCT ba
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/nk15c30.png)
 Projection of _X(15,30)_
 
-![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/threeCircle.eps)
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/threeCircle.png)
 Three circle model
 
 The top figure is a projection of _X(15,30)_. The space _X(15,30)_ is parameterized by the three circle model shown in the lower figure. The solid outer circle in the three circle model is the primary circle and contains linear gradients. The dotted and dashed inner circles are the horizontal and vertical secondary circles which contain quadratic gradients. Each secondary circle intersects the primary circle twice, but the secondary circles do not intersect each other; this results in a connected space with _Betti<sub>1</sub> = 5_. The primary circle reflects nature's preference for linear gradients in all directions, and the secondary circles reflect nature's preference for the horizontal and vertical directions.
