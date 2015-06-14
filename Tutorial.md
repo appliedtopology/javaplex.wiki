@@ -2,22 +2,20 @@
 
 The pdf version of this tutorial, which is the recommended format, is available at for download at https://github.com/appliedtopology/javaplex/releases/. It is called `javaplex_tutorial.pdf`.
 
-### JavaPlex
+### Javaplex
 
-JavaPlex is a Java software package for computing the persistent homology of filtered chain complexes, with special emphasis on applications arising in topological data analysis (Tausz et al. 2014). The main author is Andrew Tausz. JavaPlex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo-Johansson. The main motivation for the development of JavaPlex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for JavaPlex is http://appliedtopology.github.io/javaplex/, the documentation overview is at https://github.com/appliedtopology/javaplex/wiki/Overview, and the javadoc tree for the library is at http://appliedtopology.github.io/javaplex/doc/.
+Javaplex is a Java software package for computing the persistent homology of filtered chain complexes, with special emphasis on applications arising in topological data analysis (Tausz et al. 2014). The main author is Andrew Tausz. Javaplex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo-Johansson. The main motivation for the development of Javaplex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for Javaplex is http://appliedtopology.github.io/javaplex/, the documentation overview is at https://github.com/appliedtopology/javaplex/wiki/Overview, and the javadoc tree for the library is at http://appliedtopology.github.io/javaplex/doc/.
 
-This tutorial is written for those using JavaPlex with Matlab. However, one can run JavaPlex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
+This tutorial is written for those using Javaplex with Matlab. However, one can run Javaplex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
 
-If you are interested in JavaPlex, then you may also be interested in the software package Dionysus by Dmitriy Morozov (http://www.mrzv.org/software/dionysus) or the software package Persus by Vidit Nanda (http://www.sas.upenn.edu/~vnanda/perseus/index.html).
-
-Some of the exercises in this tutorial are borrowed from Vin de Silva's _Plexercises_, available at http://comptop.stanford.edu/u/programs/Plexercises2.pdf.
+If you are interested in Javaplex, then you may also be interested in the software package Dionysus by Dmitriy Morozov (http://www.mrzv.org/software/dionysus) or the software package Persus by Vidit Nanda (http://www.sas.upenn.edu/~vnanda/perseus/index.html).
 
 Please email Henry at `hadams@math.duke.edu` or Andrew at `andrew.tausz@gmail.com` if you have questions about this tutorial.
 
 
 ### License
 
-JavaPlex is an open source software package under the Open BSD License. The source code can be found at https://github.com/appliedtopology/javaplex.
+Javaplex is an open source software package under the Open BSD License. The source code can be found at https://github.com/appliedtopology/javaplex.
 
 
 ### Installation for Matlab
@@ -28,16 +26,16 @@ Open Matlab and check which version of Java is being used. In this tutorial, the
 ans = Java 1.5.0_13 with Apple Inc.   Java Hotspot(TM) Client VM mixed mode, sharing
 ```
 
-JavaPlex requires version number 1.5 or higher.
+Javaplex requires version number 1.5 or higher.
 
-To install JavaPlex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.2.zip`.
+To install Javaplex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.2.zip`.
 Extract the zip file. The resulting folder should be called `matlab_examples`; make sure you know the location of this folder and that it is not inside the zip file.
 
 In Matlab, change Matlab's "Current Folder" to the directory `matlab_examples` that you just extracted from the zip file. Run the `load_javaplex.m` file. 
 ```matlab
 >> load_javaplex
 ```
-Installation is complete. Confirm that JavaPlex is working properly with the following command.
+Installation is complete. Confirm that Javaplex is working properly with the following command.
 ```matlab
 >> api.Plex4.createExplicitSimplexStream() 
 ans = edu.stanford.math.plex4.streams.impl.ExplicitSimplexStream@513fd4
@@ -71,7 +69,7 @@ Betti numbers help describe the homology of a simplicial complex _X_. The value 
 
 
 ### Filtered simplicial complexes
-A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(s)_ whenever _t ≤ s_. The filtration time of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In JavaPlex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
+A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(s)_ whenever _t ≤ s_. The filtration time of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
 
 ### Persistent homology
 Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration time _t<sub>start</sub>_, remains open for _t<sub>start</sub> ≤ t < t<sub>end</sub>_, and closes at time _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
@@ -83,7 +81,7 @@ Persistent homology depends heavily on functoriality: for _t ≤ s_, the inclusi
 
 ## <a name="explicit-simplex-streams"></a>Explicit simplex streams 
 
-In JavaPlex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. The class `ExplicitSimplexStream` allows one to build a simplicial complex from scratch. In Section [Streams from point cloud data](#streams-from-point-cloud-data) we will learn about other automated methods of generating simplicial complexes; namely the Vietoris-Rips, witness, and lazy witness constructions. 
+In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. The class `ExplicitSimplexStream` allows one to build a simplicial complex from scratch. In Section [Streams from point cloud data](#streams-from-point-cloud-data) we will learn about other automated methods of generating simplicial complexes; namely the Vietoris-Rips, witness, and lazy witness constructions. 
 
 
 ### Computing homology
@@ -104,7 +102,7 @@ _Circle example._ Let's build a simplicial complex homeomorphic to a circle. We 
 
 
 
-To build a simplicial complex in JavaPlex we simply build a stream in which all filtration times are zero. First we create an empty explicit simplex stream. Many command lines in this tutorial will end with a semicolon to supress unwanted output.
+To build a simplicial complex in Javaplex we simply build a stream in which all filtration times are zero. First we create an empty explicit simplex stream. Many command lines in this tutorial will end with a semicolon to supress unwanted output.
 ```matlab
 >> stream = api.Plex4.createExplicitSimplexStream();
 ```
@@ -364,7 +362,7 @@ point_cloud =
  0     3
 ```
 
-Or, these coordinates are stored as a JavaPlex example.
+Or, these coordinates are stored as a Javaplex example.
 ```matlab
 >> point_cloud = examples.PointCloudExamples.getHouseExample();
 ```
@@ -863,7 +861,7 @@ The projection of _X<sup>5</sup>(300,30)_ above shows a circle. It is called the
 
 The corresponding Matlab script is `optical_image_example.m`, and it relies on the files `pointsOpticalDct_k300.mat` and `pointsOpticalDct_k15.mat`.
 
-The optical image database collected by (van Hateren and van der Schaaf 1998) contains black and white digital photographs from a variety of indoor and outdoor scenes. Lee et al. (2003) study _3 x 3_ patches from these images, and Carlsson et al. (2008) continue the analysis of image patches using persistent homology. Carlsson et al. (2008) begin with a large collection of high-contrast, normalized _3 x 3_ pixel patches, each thought of as a point in _R<sup>9</sup>_. They change to the Discrete Cosine Transform (DCT) basis, which maps the patches to the unit sphere _S<sup>7</sup>_ in _R<sup>8</sup>_. They select from this space the 30% densest vectors, based first on the density estimator _p<sub>300</sub>_ (see Appendix [Dense core subsets](#dense-core-subsets)), and next based on the density estimator _p<sub>15</sub>_. In Carlsson et al. (2008) these dense core subset are denoted _X(300,30)_ and _X(15,30)_, and they contain 15,000 points. In the next example we verify two results from Carlsson et al. (2008): _X(300,30)_ has the topology of a circle, and _X(15,30)_ has the topology of a three circle model.
+The optical image database collected by van Hateren and van der Schaaf (1998) contains black and white digital photographs from a variety of indoor and outdoor scenes. Lee et al. (2003) study _3 x 3_ patches from these images, and Carlsson et al. (2008) continue the analysis of image patches using persistent homology. Carlsson et al. (2008) begin with a large collection of high-contrast, normalized _3 x 3_ pixel patches, each thought of as a point in _R<sup>9</sup>_. They change to the Discrete Cosine Transform (DCT) basis, which maps the patches to the unit sphere _S<sup>7</sup>_ in _R<sup>8</sup>_. They select from this space the 30% densest vectors, based first on the density estimator _p<sub>300</sub>_ (see Appendix [Dense core subsets](#dense-core-subsets)), and next based on the density estimator _p<sub>15</sub>_. In Carlsson et al. (2008) these dense core subset are denoted _X(300,30)_ and _X(15,30)_, and they contain 15,000 points. In the next example we verify two results from Carlsson et al. (2008): _X(300,30)_ has the topology of a circle, and _X(15,30)_ has the topology of a three circle model.
 
 Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsOpticalDct_k300.mat`. The matrix `pointsOpticalDct_k300` appears in your Matlab workspace.
 ```matlab
@@ -976,13 +974,70 @@ Three circle model
 The top figure is a projection of _X(15,30)_. The space _X(15,30)_ is parameterized by the three circle model shown in the lower figure. The solid outer circle in the three circle model is the primary circle and contains linear gradients. The dotted and dashed inner circles are the horizontal and vertical secondary circles which contain quadratic gradients. Each secondary circle intersects the primary circle twice, but the secondary circles do not intersect each other; this results in a connected space with _Betti<sub>1</sub> = 5_. The primary circle reflects nature's preference for linear gradients in all directions, and the secondary circles reflect nature's preference for the horizontal and vertical directions.
 
 
+### Cyclo-octane molecule conformations
+
+The corresponding Matlab script is `cyclo_octane_example.m`, and it relies on the file `pointsCycloOctane.mat`.
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/Cyclooctane-boat-chair-3D-balls.png)
+The cyclo-octane molecule consists of a ring of 8 carbon atoms (black), each bonded to a pair of hydrogen atoms (white).
+
+The cyclo-octane molecule C<sub>8</sub>H<sub>16</sub> consists of a ring of 8 carbons atoms, each bonded to a pair of hydrogen atoms. A conformation of this molecule is a chemically and physically possible realization in 3D space, modulo translations and rotations. The locations of the carbon atoms in a conformation determine the locations of the hydrogen atoms via energy minimization, and hence each molecule conformation can be mapped to a point in _R<sup>24</sup>=R<sup>8x3</sup>_, as there are eight carbon atoms in the molecule and each carbon location is represented by three coordinates _x,y,z_. This map realizes the conformation space of cyclo-octane as a subset of _R<sup>24</sup>_. It turns out that the conformation space is a two-dimensional stratefied space, i.e. a two-dimensional manifold with singularities. Furthermore, Brown et al. (2008), Martin et al. (2010), and Martin and Watson (2011) show that the conformation space of cyclo-octane is the union of a sphere with a Klein bottle, glued together along two circles of singularities (see Figures~7 and 8 in Martin and Watson (2011)). Indeed, the algorithm they develop allows them to triangulate this conformation space from a finite sample.
+
+Zomorodian (2012) uses the cyclo-octane dataset as an example to show that we can efficiently recover the homology groups of the conformation space using persistent homology. In this section we essentially follow Zomorodian's example. We begin with a sample of 6,040 points on the conformation space (this data is publicly available at Shawn Martin's webpage http://www.sandia.gov/~smartin/software.html) and compute the resulting persistent homology. We obtain the Betti numbers _Betti<sub>0</sub> = Betti<sub>1</sub> = 1_ and _Betti<sub>2</sub> = 2_, which match the homology groups of the union of a sphere with a Klein bottle, glued together along two circles of singularities.
+
+Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsCycloOctane.mat`. The matrix `pointsCycloOctane` appears in your Matlab workspace.
+
+```matlab
+>> load pointsCycloOctane.mat
+>> size(pointsCycloOctane)
+ans = 6040    24                         # 6040 points in dimension 24
+```
+
+Matrix `pointsCycloOctane` is a sample of 6,040 points from the cyclo-octane conformation space: each of its rows is a vector in _R<sup>24</sup>_.
+
+We pick 100 sequential maxmin landmark points, and we build the lazy witness stream with parameter _v = 1_. 
+
+```matlab
+>> max_dimension = 3;
+>> num_landmark_points = 100;
+>> max_filtration_value = 0.5;
+>> nu = 1;
+>> num_divisions = 500;
+
+>> landmark_selector = api.Plex4.createMaxMinSelector(pointsCycloOctane, ...
+num_landmark_points);
+>> R = landmark_selector.getMaxDistanceFromPointsToLandmarks() 
+R = 0.8046
+>> stream = streams.impl.LazyWitnessStream(landmark_selector.getUnderlyingMetricSpace(), landmark_selector, max_dimension, max_filtration_value, nu, num_divisions);
+>> stream.finalizeStream()
+>> num_simplices = stream.getSize()
+num_simplices = 8025                         
+
+>> persistence = api.Plex4.getModularSimplicialAlgorithm(max_dimension, 2);
+>> intervals = persistence.computeIntervals(stream);
+
+>> options.filename = 'lazyCycloOctane';
+>> options.max_filtration_value = max_filtration_value;
+>> options.max_dimension = max_dimension - 1;
+>> plot_barcodes(intervals, options);
+```
+
+The file `lazyCycloOctane.png` is saved to your current directory.
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/lazyCycloOctane.png)
+Betti intervals for the lazy witness complex built on 6,040 points form the conformation space of the cyclo-octane molecule
+
+The plots above show that for a long range, the Betti numbers _Betti<sub>0</sub> = Betti<sub>1</sub> = 1_ and _Betti<sub>2</sub> = 2_ are obtained, which matches the homology of the union of a sphere with a Klein bottle, glued together along two circles of singularities.
+
+
+
 
 ## Remarks 
 
 
 ### Java heap size
 
-Depending on the size of your JavaPlex computations, you may need to increase the maximum Java heap size. This should not be necessary for the examples in this tutorial.
+Depending on the size of your Javaplex computations, you may need to increase the maximum Java heap size. This should not be necessary for the examples in this tutorial.
 
 The following command returns your maximum heap size in bytes.
 ```matlab
@@ -992,9 +1047,9 @@ ans = 130875392
 My Matlab installation sets the limit to approximately 128 megabytes by default. To increase your limit to, say, 1.5 gigabytes, create a file named `java.opts` in your Matlab directory which contains the text `-Xmx1500m` and then restart Matlab. For more information, please see this link: http://www.mathworks.com/support/solutions/en/data/1-18I2C/.
 
 
-### Matlab functions with JavaPlex commands
+### Matlab functions with Javaplex commands
 
-Writing Matlab functions is very useful. In order to include JavaPlex commands in an m-file function, include the command `import edu.stanford.math.plex4.*;` as the second line of the function --  that is, as the first line underneath the function header. We include the m-file `eulerCharacteristic.m` as an example Matlab function.
+Writing Matlab functions is very useful. In order to include Javaplex commands in an m-file function, include the command `import edu.stanford.math.plex4.*;` as the second line of the function --  that is, as the first line underneath the function header. We include the m-file `eulerCharacteristic.m` as an example Matlab function.
 
 _Euler characteristic example._
 The corresponding Matlab script is `euler_characteristic_example.m`, and it relies on the file `eulerCharacteristic.m`. 
@@ -1023,6 +1078,13 @@ It is possible to display the simplices in a stream, along with their filtration
 ### Computing the bottleneck distance
 
 It is possible to compute the bottleneck distance between two barcodes. For an example of how to do this, please see the file [bottleneck_distance_example.m](https://github.com/appliedtopology/javaplex/tree/master/src/matlab/for_distribution/tutorial_examples/bottleneck_distance_example.m) in the folder `tutorial_examples`.
+
+
+
+## Acknowledgements
+
+We would like to thank the authors of Brown et al. (2008), Martin et al. (2010), and Martin and Watson (2011) for allowing us to use the cyclo-octane dataset in this tutorial.
+
 
 
 ## <a name="dense-core-subsets"></a>Appendix: Dense core subsets 
@@ -1234,6 +1296,8 @@ H. Adams and G. Carlsson. On the nonlinear statistics of range image patches. _S
 
 M. A. Armstrong. _Basic Topology_. Springer, New York, Berlin, 1983.
 
+M. W. Brown, S. Martin, S. N. Pollock, E. A. Coutsias, and J. P. Watson. Algorithmic dimensionality reduction for molecular structure analysis. _Journal of Chemical Physics_, 129:064118, 2008.
+
 G. Carlson, T. Ishkhanov, V. de Silva, and A. Zomorodian. On the local behavior of spaces of natural images. _Int. J. Computer Vision_, 76:1-12, 2008.
 
 V. de Silva and G. Carlsson. Topological estimation using witness complexes. In _Eurographics Symposium on Point-Based Graphics_, June 2004.
@@ -1246,8 +1310,14 @@ A. Hatcher. _Algebraic Topology_. Cambridge University Press, Cambridge, 2002.
 
 A. B. Lee, K. S. Pedersen, and D. Mumford. The nonlinear statistics of high-contrast patches in natural images. _Int. J. Comput. Vision_, 54:83-103, 2003.
 
-A. Tausz, M. Vejdemo-Johansson, and H. Adams. JavaPlex: A research software package for persistent (co)homology. In H. Hong and C. Yap, editors, _Proceedings of ICMS 2014_, Lecture Notes in Computer Science 8592, 129-136, 2014. Software available at http://appliedtopology.github.io/javaplex/
+S. Martin and J. P. Watson. Non-manifold surface reconstruction from high-dimensional point cloud data. _Computational Geometry_, 44:427-441, 2011.
+
+S. Martin, A. Thompson, E. A. Coutsias, and J. P. Watson. Topology of cyclo-octane energy landscape. _Journal of Chemical Physics_, 132: 234115, 2010.
+
+A. Tausz, M. Vejdemo-Johansson, and H. Adams. Javaplex: A research software package for persistent (co)homology. In H. Hong and C. Yap, editors, _Proceedings of ICMS 2014_, Lecture Notes in Computer Science 8592, 129-136, 2014. Software available at http://appliedtopology.github.io/javaplex/
 
 J. H. van Hateren and A. van der Schaaf. Independent component filters of natural images compared with simple cells in primary visual cortex. _Proc. R. Soc. Lond. B_, 265:359-366, 1998.
+
+A. Zomorodian. _Advances in Applied and Computational Topology_. American Mathematical Society, 2012.
 
 A. Zomorodian and G. Carlsson. Computing persistent homology. _Discrete Comput. Geom_., 33:249-274, 2005.
