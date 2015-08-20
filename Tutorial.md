@@ -4,13 +4,13 @@ The pdf version of this tutorial, which is the recommended format, is available 
 
 ### Javaplex
 
-Javaplex is a Java software package for computing the persistent homology of filtered chain complexes, with special emphasis on applications arising in topological data analysis (Tausz et al. 2014). The main author is Andrew Tausz. Javaplex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo-Johansson. The main motivation for the development of Javaplex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for Javaplex is http://appliedtopology.github.io/javaplex/, the documentation overview is at https://github.com/appliedtopology/javaplex/wiki/Overview, and the javadoc tree for the library is at http://appliedtopology.github.io/javaplex/doc/.
+Javaplex is a Java software package for computing the persistent homology of filtered simplicial complexes (or more generally, filtered chain complexes), with special emphasis on applications arising in topological data analysis (Tausz et al. 2014). The main author is Andrew Tausz. Javaplex is a re-write of the JPlex package, which was written by Harlan Sexton and Mikael Vejdemo-Johansson. The main motivation for the development of Javaplex was the need for a flexible platform that supported new directions of research in topological data analysis and computational persistent homology. The website for Javaplex is http://appliedtopology.github.io/javaplex/, the documentation overview is at https://github.com/appliedtopology/javaplex/wiki/Overview, and the javadoc tree for the library is at http://appliedtopology.github.io/javaplex/doc/.
 
 This tutorial is written for those using Javaplex with Matlab. However, one can run Javaplex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
 
 If you are interested in Javaplex, then you may also be interested in the software package Dionysus by Dmitriy Morozov (http://www.mrzv.org/software/dionysus) or the software package Persus by Vidit Nanda (http://www.sas.upenn.edu/~vnanda/perseus/index.html).
 
-Please email Henry at `hadams@math.duke.edu` or Andrew at `andrew.tausz@gmail.com` if you have questions about this tutorial.
+Please email Henry at `adams@math.colostate.edu` or Andrew at `andrew.tausz@gmail.com` if you have questions about this tutorial.
 
 
 ### License
@@ -69,10 +69,10 @@ Betti numbers help describe the homology of a simplicial complex _X_. The value 
 
 
 ### Filtered simplicial complexes
-A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(s)_ whenever _t ≤ s_. The filtration time of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
+A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(t')_ whenever _t ≤ t'_. The filtration value of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
 
 ### Persistent homology
-Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration time _t<sub>start</sub>_, remains open for _t<sub>start</sub> ≤ t < t<sub>end</sub>_, and closes at time _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
+Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration value _t<sub>start</sub>_, remains open for _t<sub>start</sub> ≤ t < t<sub>end</sub>_, and closes at value _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
 
 Persistent homology depends heavily on functoriality: for _t ≤ s_, the inclusion _i:X(t) -> X(s)_ of simplicial complexes induces a map _i:H<sub>k</sub>(X(t)) -> H<sub>k</sub>(X(s))_ between homology groups. 
 
@@ -102,12 +102,12 @@ _Circle example._ Let's build a simplicial complex homeomorphic to a circle. We 
 
 
 
-To build a simplicial complex in Javaplex we simply build a stream in which all filtration times are zero. First we create an empty explicit simplex stream. Many command lines in this tutorial will end with a semicolon to supress unwanted output.
+To build a simplicial complex in Javaplex we simply build a stream in which all filtration values are zero. First we create an empty explicit simplex stream. Many command lines in this tutorial will end with a semicolon to supress unwanted output.
 ```matlab
 >> stream = api.Plex4.createExplicitSimplexStream();
 ```
 
-Next we add simplicies using the methods `addVertex` and `addElement`. The first creates a vertex with a specified index, and the second creates a _k_-simplex (for _k >0_) with the specified array of vertices. Since we don't specify any filtration times, by default all added simplices will have filtration time zero.
+Next we add simplicies using the methods `addVertex` and `addElement`. The first creates a vertex with a specified index, and the second creates a _k_-simplex (for _k >0_) with the specified array of vertices. Since we don't specify any filtration values, by default all added simplices will have filtration value zero.
 
 ```matlab
 >> stream.addVertex(0);
@@ -118,6 +118,7 @@ Next we add simplicies using the methods `addVertex` and `addElement`. The first
 >> stream.addElement([1, 2]);
 >> stream.finalizeStream();
 ```
+After we are done building the complex, calling the method `finalizeStream` is necessary before working with this complex!
 
 We print the total number of simplices in the complex.
 ```matlab
@@ -165,7 +166,7 @@ _9-sphere example._ Let's build a 9-sphere, which is homeomorphic to the boundar
 >> stream.finalizeStream(); 
 ```
 
-In the above, the `finalizeStream` function is used to ensure that the stream has been fully constructed and is ready for consumption by a persistence algorithm. Note that it can be omitted in the case where the simplex additions are done in increasing order. However, it should be used in general. 
+In the above, the `finalizeStream` method is used to ensure that the stream has been fully constructed and is ready for consumption by a persistence algorithm. It should be called every time after you build an explicit simplex stream.
 
 We print the total number of simplices in the complex.
 ```matlab
@@ -209,13 +210,13 @@ Build a simplicial complex homeomorphic to the projective plane. Find its Betti 
 
 
 ### <a name="computing-persistent-homology"></a>Computing persistent homology
-Let's build a stream with nontrivial filtration times. If your filtration times are not all integers, then please see the remark at the end of this section.
+Let's build a stream with nontrivial filtration values. If your filtration values are not all integers, then please see the remark at the end of this section.
 
 _House example._ The Matlab script corresponding to this section is `house_example.m`.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/houseFig.png)
 
-We build a house, with the vertices and edges on the square appearing at time 0, with the top vertex appearing at time 1, with the roof edges appearing at times 2 and 3, and with the roof 2-simplex appearing at time 7.
+We build a house, with the vertices and edges on the square appearing at value 0, with the top vertex appearing at value 1, with the roof edges appearing at values 2 and 3, and with the roof 2-simplex appearing at value 7.
 ```matlab
 >> stream = api.Plex4.createExplicitSimplexStream(); 
 >> stream.addVertex(1, 0); 
@@ -249,7 +250,7 @@ Dimension: 0
 [0.0, infinity)
 ```
 
-There are four intervals. The first is a _Betti<sub>1</sub>_ interval, starting at filtration time 3 and ending at 7. This 1-dimensional hole is formed by the three edges of the roof. It forms when edge _[4,5]_ appears at filtration time 3 and closes when 2-simplex _[3,4,5]_ appears at filtration time 7.
+There are four intervals. The first is a _Betti<sub>1</sub>_ interval, starting at filtration value 3 and ending at 7, formed by the three edges of the roof. This 1-dimensional hole forms when edge _[4,5]_ appears at filtration value 3 and closes when 2-simplex _[3,4,5]_ appears at filtration value 7.
 
 We can also store the intervals as Matlab matrices.
 ```matlab
@@ -291,7 +292,7 @@ Dimension: 1
 Dimension: 0
 [0.0, infinity): [1]
 ```
-We can print the Betti numbers (at the largest filtration time 7) as an array
+We can print the Betti numbers at the largest filtration value (7 in this case) as an array
 ```matlab
 >> betti_numbers_array = infinite_barcodes.getBettiSequence()
 betti_numbers_array = 
@@ -306,7 +307,7 @@ or as a list with entries of the form _k: Betti<sub>k</sub>_.
 betti_numbers_string = {0: 1, 1: 1}
 ```
 
-The Matlab function `plot_barcodes.m` lets us display the intervals as Betti barcodes. The Matlab structure array `options` contains different options for the plot. We choose the filename `house` and we choose the maximum filtration time for the plot to be eight. 
+The Matlab function `plot_barcodes.m` lets us display the intervals as Betti barcodes. The Matlab structure array `options` contains different options for the plot. We choose the filename `house` and we choose the maximum filtration value for the plot to be eight. 
 ```matlab
 >> options.filename = 'house';
 >> options.max_filtration_value = 8;
@@ -316,7 +317,7 @@ The file `house.png` is saved to your current directory.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/house.png)
 
-The filtration times are on the horizontal axis. The _Betti<sub>k</sub>_ number of the stream at filtration time _t_ is the number of intervals in the dimension _k_ plot that intersect a vertical line through _t_. Check that the displayed intervals agree with the filtration times we built into the house stream. At time 0, a connected component and a 1-dimensional hole form. At time 1, a second connected component appears, which joins to the first at time 2. A second 1-dimensional hole forms at time 3, and closes at time 7. 
+The filtration values are on the horizontal axis. The _Betti<sub>k</sub>_ number of the stream at filtration value _t_ is the number of intervals in the dimension _k_ plot that intersect a vertical line through _t_. Check that the displayed intervals agree with the filtration values we built into the house stream. At value 0, a connected component and a 1-dimensional hole form. At value 1, a second connected component appears, which joins to the first at value 2. A second 1-dimensional hole forms at value 3, and closes at value 7. 
 
 _Remark._ The methods `addElement` and `removeElementIfPresent` do not necessarily enforce the definition of a stream. They allow us to build inconsistent complexes in which some simplex _s_ in _X(t)_ contains a subsimplex _s'_ not in _X(t)_, meaning that _X(t)_ is not a simplicial complex. The method `validateVerbose` returns `1` if our stream is consistent and returns `0` with explanation if not. 
 ```matlab
@@ -329,7 +330,7 @@ Stream does not contain face [1,5] of element [1,4,5]
 ans = 0
 ```
 
-_Remark._ If you want to use filtration times that are not integers, then you first need to specify an upper bound on the filtration times in your complex. This is demonstrated below, where the non-integer filtration time is 17.23 and the upper bound is 100.
+_Remark._ If you want to use filtration values that are not integers, then you first need to specify an upper bound on the filtration values in your complex. This is demonstrated below, where the non-integer filtration value is 17.23 and the upper bound is 100.
 
 ```matlab
 >> stream = api.Plex4.createExplicitSimplexStream(100);
@@ -362,7 +363,7 @@ point_cloud =
  0     3
 ```
 
-Or, these coordinates are stored as a Javaplex example.
+Or alternatively, these coordinates are stored as a Javaplex example.
 ```matlab
 >> point_cloud = examples.PointCloudExamples.getHouseExample();
 ```
@@ -463,21 +464,21 @@ ans = 2.8284
 ```
 
 _Exercise 4_:
-One way to produce a torus is to take a square _[0, 1] x [0, 1]_ and then identify opposite sides. This is called a flat torus. More explicitly, the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_, is a flat torus. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat torus. For example, in the induced metric on the flat torus, the distance between _(0, 1/2)_ and _(1, 1/2)_ is zero, since these two points are identified. The distance between _(1/10, 1/2)_ and _(9/10, 1/2)_ is _2/10_, by passing through the point _(0, 1/2) ~ (1, 1/2)_.
+One way to produce a torus is to take a square _[0, 1] x [0, 1]_ and then identify opposite sides. This is called a flat torus. More explicitly, the flat torus is the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat torus. For example, in the induced metric on the flat torus, the distance between _(0, 1/2)_ and _(1, 1/2)_ is zero, since these two points are identified. The distance between _(1/10, 1/2)_ and _(9/10, 1/2)_ is _2/10_, by passing through the point _(0, 1/2) ~ (1, 1/2)_.
 
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat torus. Create an explicit metric space from this distance matrix.
 
 This exercise is continued by an exercise in Section [Lazy witness streams](#lazy-witness-streams).
 
 _Exercise 5_:
-One way to produce a Klein bottle is to take a square _[0, 1] x [0, 1]_ and then identify opposite edges, with the left and right sides identified with a twist. This is called a flat Klein bottle. More explicitly, the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, 1 - y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_, is a flat Klein bottle. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat Klein bottle. For example, in the induced metric on the flat Klein bottle, the distance between _(0, 4/10)_ and _(1, 6/10)_ is zero, since these two points are identified. The distance between _(1/10, 4/10)_ and _(9/10, 6/10)_ is _2/10_, by passing through the point _(0, 4/10) ~ (1, 6/10)_.
+One way to produce a Klein bottle is to take a square _[0, 1] x [0, 1]_ and then identify opposite edges, with the left and right sides identified with a twist. This is called a flat Klein bottle. More explicitly, the flat Klein bottle is the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, 1 - y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat Klein bottle. For example, in the induced metric on the flat Klein bottle, the distance between _(0, 4/10)_ and _(1, 6/10)_ is zero, since these two points are identified. The distance between _(1/10, 4/10)_ and _(9/10, 6/10)_ is _2/10_, by passing through the point _(0, 4/10) ~ (1, 6/10)_.
 
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat Klein bottle. Create an explicit metric space from this distance matrix.
 
 This exercise is continued by an exercise in Section [Lazy witness streams](#lazy-witness-streams).
 
 _Exercise 6_:
-One way to produce a projective plane is to take the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then identify antipodal points. More explicitly, the quotient space (_S<sup>2</sup>_ / (_x_ ~ _-x_) is a projective plane. The Euclidean metric on _S<sup>2</sup>_ induces a metric on the projective plane.
+One way to produce a projective plane is to take the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then identify antipodal points. More explicitly, the projective plane is the quotient space _S<sup>2</sup>_ / (_x_ ~ _-x_). The Euclidean metric on _S<sup>2</sup>_ induces a metric on the projective plane.
 
 Write a Matlab script or function that selects 1,000 random points from the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the projective plane. Create an explicit metric space from this distance matrix. 
 
@@ -489,25 +490,25 @@ This exercise is continued by an exercise in Section [Lazy witness streams](#laz
 ## <a name="streams-from-point-cloud-data"></a>Streams from point cloud data
 In Section [Explicit simplex streams](#explicit-simplex-streams) we built streams explicitly, or by hand. In this section we construct streams from a point cloud _Z_. We build Vietoris-Rips, witness, and lazy witness streams. See de Silva and Carlsson (2004) for additional information. 
 
-The Vietoris-Rips, witness, and lazy witness streams all take three of the same inputs: the maximum dimension _d<sub>max</sub>_, the maximum filtration time _t<sub>max</sub>_, and the number of divisions _N_. These inputs allow the user to limit the size of the constructed stream, for computational efficiency. No simplices above dimension _d<sub>max</sub>_ are included. The persistent homology of the resulting stream can be calculated only up to dimension _d<sub>max</sub> - 1_ (do you see why?). Also, instead of computing complex _X(t)_ for all _t ≥ 0_, we only compute _X(t)_ for _t_ in _{0, t<sub>max</sub>/(N-1), 2t<sub>max</sub>/(N-1), 3t<sub>max</sub>/(N-1), ..., (N-2)t<sub>max</sub>/(N-1), t<sub>max</sub> }_.
+The Vietoris-Rips, witness, and lazy witness streams all take three of the same inputs: the maximum dimension _d<sub>max</sub>_ of any included simplex, the maximum filtration value _t<sub>max</sub>_, and the number of divisions _N_. These inputs allow the user to limit the size of the constructed stream, for computational efficiency. No simplices above dimension _d<sub>max</sub>_ are included. The persistent homology of the resulting stream can be calculated only up to dimension _d<sub>max</sub> - 1_ since homology in dimension _d<sub>max</sub> - 1_ depends on the boundary matrix from _d<sub>max</sub>_-simplices to (_d<sub>max</sub> - 1_)-simplices. Also, instead of computing filtered simplicial complex _X(t)_ for all _t ≥ 0_, we only compute _X(t)_ for _t_ in _{0, t<sub>max</sub>/(N-1), 2t<sub>max</sub>/(N-1), 3t<sub>max</sub>/(N-1), ..., (N-2)t<sub>max</sub>/(N-1), t<sub>max</sub> }_.
 
 The number of divisions _N_ is an optional input. If this input parameter is not specified, then the default value _N = 20_ is used. 
 
-When working with a new dataset, don't choose _d<sub>max</sub>_ and _t<sub>max</sub>_ too large initially. First get a feel for how fast the simplicial complexes are growing, and then raise _d<sub>max</sub>_ and _t<sub>max</sub>_ nearer to the computational limits. If you ever choose _d<sub>max</sub>_ or _t<sub>max</sub>_ too large and Matlab seems to be running forever, pressing the `control` and `c` buttons simultaneously may halt the computation. 
+When working with a new dataset, don't choose _d<sub>max</sub>_ and _t<sub>max</sub>_ too large initially. First get a feel for how fast the simplicial complexes are growing, and then raise _d<sub>max</sub>_ and _t<sub>max</sub>_ nearer to the computational limits. If you ever choose _d<sub>max</sub>_ or _t<sub>max</sub>_ too large and Matlab seems to be running forever, pressing the `control` and `c` buttons simultaneously may halt the computation. See also the remark in Section [Java heap size](#java-heap-size).
 
 
 ### <a name="vietoris-rips-streams"></a>Vietoris-Rips streams
 Let _d(-,-)_ denote the distance between two points in metric space _Z_. A natural stream to build is the Vietoris-Rips stream. The complex _VR(Z,t)_ is defined as follows: 
 
   * the vertex set is _Z_.
-  * for vertices _a_ and _b_, edge _[a,b]_ is in _VR(Z,t)_ if _d(a,b) ≤ t_.
-  * a higher dimensional simplex is in _VR(Z,t)_ if all of its edges are.
+  * for vertices _a_ and _b_, edge _[a,b]_ is included in _VR(Z,t)_ if _d(a,b) ≤ t_.
+  * a higher dimensional simplex is included in _VR(Z,t)_ if all of its edges are.
 
-Note that _VR(Z,t)_ is a subcomplex of _VR(Z,s)_ whenever _t ≤ s_, so the Vietoris-Rips stream is a filtered simplicial complex. Since a Vietoris-Rips complex is the maximal simplicial complex that can be built on top of its 1-skeleton, it is a _flag complex_. 
+Note that _VR(Z,t)_ is a subcomplex of _VR(Z,t')_ whenever _t ≤ t'_, so the Vietoris-Rips stream is a filtered simplicial complex. Since a Vietoris-Rips complex is the maximal simplicial complex that can be built on top of its 1-skeleton, it is an example of a _clique complex_ or a _flag complex_. 
 
 The Matlab script corresponding to this section is `rips_example.m`. 
 
-_House example._ Let's build a Vietoris-Rips stream from the house point cloud in Section [Euclidean metric spaces](#euclidean-metric-spaces). Note this stream is different than the explicit house stream we built in Section [Computing persistent homology](#computing-persistent-homology).
+_House example._ Let's build a Vietoris-Rips stream from the house point cloud in Section [Euclidean metric spaces](#euclidean-metric-spaces), where the metric space is _Z={(-1,0),(1,0),(1,2),(-1,2),(0,3)}_. Note this stream is different than the explicit house stream we built in Section [Computing persistent homology](#computing-persistent-homology).
 ```matlab
 >> max_dimension = 3; 
 >> max_filtration_value = 4; 
@@ -523,7 +524,7 @@ Since _d<sub>max</sub> = 3_ we can compute up to second dimensional persistent h
 >> persistence = api.Plex4.getModularSimplicialAlgorithm(max_dimension, 2);
 >> intervals = persistence.computeIntervals(stream);
 ```
-We display the Betti intervals. Parameter `options.max_filtration_value` is the largest filtration time to be displayed. Typically `options.max_filtration_value` is chosen to be `max_filtration_value`. Parameter `options.max_dimension` is the largest persistent homology dimension to be displayed. Typically `options.max_dimension` is chosen to be `max_dimension - 1` because in a stream with simplices computed up to dimension _d<sub>max</sub>_ we can only compute persistent homology up to dimension _d<sub>max</sub> - 1_.
+We display the Betti intervals. Parameter `options.max_filtration_value` is the largest filtration value to be displayed; typically `options.max_filtration_value` is chosen to be `max_filtration_value`. Parameter `options.max_dimension` is the largest persistent homology dimension to be displayed; typically `options.max_dimension` is chosen to be `max_dimension - 1` because in a stream with simplices computed up to dimension _d<sub>max</sub>_ we can only compute persistent homology up to dimension _d<sub>max</sub> - 1_.
 ```matlab
 >> options.filename = 'ripsHouse';
 >> options.max_filtration_value = max_filtration_value;
@@ -534,7 +535,7 @@ The file `ripsHouse.png` is saved to your current directory.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/ripsHouse.png)
 
-Check that these plots are consistent with the Vietoris-Rips definition: edges _[3,5]_ and _[4,5]_ appear at filtration time _t = √2_; the square appears at _t = 2_; the square closes at _t = √8_. 
+Check that these plots are consistent with the Vietoris-Rips definition: edges _[3,5]_ and _[4,5]_ appear at filtration value _t = √2_; the square appears at _t = 2_; the square closes at _t = √8_. 
 
 _Torus example._ Try the following sequence of commands. We start with 400 points from a _20 x 20_ grid on the unit torus _S<sup>1</sup> x S<sup>1</sup>_ in _R<sup>4</sup>_, and add a small amount of noise to each point.
 
@@ -661,10 +662,10 @@ Suppose we are given a point cloud _Z_ and landmark subset _L_. Let _m<sub>k</su
   * the vertex set is _L_.
   * for _k>0_ and vertices _l<sub>i</sub>_, the _k_-simplex _[l<sub>0</sub> l<sub>1</sub> ... l<sub>k</sub>]_ is in _W(Z,L,t)_ if all of its faces are, and if there exists a witness point _z_ in _Z_ such that _max {d(l<sub>0</sub> ,z), d(l<sub>1</sub> ,z), ..., d(l<sub>k</sub> ,z)} ≤ t+m<sub>k</sub>(z)_. 
 
-Note that _W(Z,L,t)_ is a subcomplex of _W(Z,L,s)_ whenever _t ≤ s_. Note that a landmark point can serve as a witness point. 
+Note that _W(Z,L,t)_ is a subcomplex of _W(Z,L,t')_ whenever _t ≤ t'_, so the witness stream is a filtered simplicial complex. Note that a landmark point can serve as a witness point. 
 
 _Exercise 12_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 
 The Matlab script corresponding to this section is `witness_example.m`.
@@ -720,10 +721,10 @@ Suppose we are given a point cloud _Z_, landmark subset _L_, and natural number 
   * for vertices _a_ and _b_, edge _[a,b]_ is in _LW<sub>v</sub>(Z,L,t)_ if there exists a witness _z_ in _Z_ such that _max{d(a,z), d(b,z)} ≤ t+m(z)_.
   * a higher dimensional simplex is in _LW<sub>v</sub>(Z,L,t)_ if all of its edges are. 
 
-Note that _LW<sub>v</sub>(Z,L,t)_ is a subcomplex of _LW<sub>v</sub>(Z,L,s)_ whenever _t ≤ s_. The adjective _lazy_ refers to the fact that the lazy witness complex is a flag complex: since the 1-skeleton determines all higher dimensional simplices, less computation is involved. 
+Note that _LW<sub>v</sub>(Z,L,t)_ is a subcomplex of _LW<sub>v</sub>(Z,L,t')_ whenever _t ≤ t'_, so the lazy witness stream is a filtered simplicial complex. The adjective _lazy_ refers to the fact that the lazy witness complex is a flag complex: since the 1-skeleton determines all higher dimensional simplices, less computation is involved. 
 
 _Exercise 13_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 _Exercise 14_:
 Repeat the above exercise with _v = 0_ and with _v = 2_. 
@@ -1034,7 +1035,7 @@ The plots above show that for a long range, the Betti numbers _Betti<sub>0</sub>
 ## Remarks 
 
 
-### Java heap size
+### <a name="java-heap-size"></a>Java heap size
 
 Depending on the size of your Javaplex computations, you may need to increase the maximum Java heap size. This should not be necessary for the examples in this tutorial.
 
@@ -1071,7 +1072,7 @@ The Euler characteristic is 2 = 1 - 0 + 0 - 0 + 0 - 0 + 1, using the alternating
 
 
 ### Displaying the simplices in a stream
-It is possible to display the simplices in a stream, along with their filtration times. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file [dump_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/dump_example.m) in the folder `basic_examples`.
+It is possible to display the simplices in a stream, along with their filtration values. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file [dump_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/dump_example.m) in the folder `basic_examples`.
 
 
 ### Computing the bottleneck distance
@@ -1151,7 +1152,7 @@ core50
 
 With _k = 50_, we expect the densest points to be slightly larger than the 25-th prime, which is 97. 
 
-_Note:_ As its name suggests, the m-file `kDensitySlow.m` is not the most efficient way to calculate _p<sub>k</sub>_ for large datasets. There is a faster file `kDensity.m` for this purpose, which uses the kd-tree data structure. It is not included in the tutorial because it requires one to download a kd-tree package for Matlab, available at http://www.mathworks.com/matlabcentral/fileexchange/21512-kd-tree-for-matlab. Please email Henry at `hadams@math.duke.edu` if you're interested in using `kDensity.m`.
+_Note:_ As its name suggests, the m-file `kDensitySlow.m` is not the most efficient way to calculate _p<sub>k</sub>_ for large datasets. There is a faster file `kDensity.m` for this purpose, which uses the kd-tree data structure. It is not included in the tutorial because it requires one to download a kd-tree package for Matlab, available at http://www.mathworks.com/matlabcentral/fileexchange/21512-kd-tree-for-matlab. Please email Henry at `adams@math.colostate.edu` if you're interested in using `kDensity.m`.
 
 
 
@@ -1237,24 +1238,24 @@ _d(l<sub>j</sub> , L<sub>j-1</sub>)_ ≤ _d(l<sub>j</sub> , l<sub>i</sub>)_ = _d
 This contradicts the fact that landmark _l<sub>j</sub>_ was chosen at the _j_-th step of sequential maxmin. Hence, it must be the case that _d(l<sub>i</sub> , l<sub>j</sub>)_ ≥ _R_.
 
 _Exercise 12_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
 
 _Solution_:
-The edge between _(1, 0)_ and _(0, 3)_ has filtration time zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration time zero.
+The edge between _(1, 0)_ and _(0, 3)_ has filtration value zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration value zero.
 
 _Exercise 13_:
-Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration time for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration time for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
+Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 _Solution_:
-The edge between _(1, 0)_ and _(0, 3)_ has filtration time _2-√2_. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration time _√2_, which is when the edge between _(1, 0)_ and _(-1, 0)_ appears.
+The edge between _(1, 0)_ and _(0, 3)_ has filtration value _2-√2_. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration value _√2_, which is when the edge between _(1, 0)_ and _(-1, 0)_ appears.
 
 _Exercise 14_:
 Repeat the above exercise with _v = 0_ and with _v = 2_. 
 
 _Solution_:
-First we do the case when _v = 0_. The edge between _(1, 0)_ and _(0, 3)_ has filtration time 2. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration time 2.
+First we do the case when _v = 0_. The edge between _(1, 0)_ and _(0, 3)_ has filtration value 2. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration value 2.
 
-Next we do the case when _v = 2_. The edge between _(1, 0)_ and _(0, 3)_ has filtration time zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration time zero.
+Next we do the case when _v = 2_. The edge between _(1, 0)_ and _(0, 3)_ has filtration value zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration value zero.
 
 _Exercise 15_:
 Check that the 1-skeleton of a witness complex _W(Z,L,t)_ is the same as the 1-skeleton of a lazy witness complex _LW<sub>2</sub>(Z,L,t)_. As a consequence, _LW<sub>2</sub>(Z,L,t)_ is the flag complex of _W(Z,L,t)_. 
