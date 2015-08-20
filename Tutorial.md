@@ -74,7 +74,7 @@ A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ 
 ### Persistent homology
 Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration value _t<sub>start</sub>_, remains open for _t<sub>start</sub> ≤ t < t<sub>end</sub>_, and closes at value _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
 
-Persistent homology depends heavily on functoriality: for _t ≤ s_, the inclusion _i:X(t) -> X(s)_ of simplicial complexes induces a map _i:H<sub>k</sub>(X(t)) -> H<sub>k</sub>(X(s))_ between homology groups. 
+Persistent homology depends heavily on functoriality: for _t ≤ t'_, the inclusion _i:X(t) -> X(t')_ of simplicial complexes induces a map _i:H<sub>k</sub>(X(t)) -> H<sub>k</sub>(X(t'))_ between homology groups. 
 
 
 
