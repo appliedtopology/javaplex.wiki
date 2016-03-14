@@ -463,6 +463,8 @@ We return the distance between points 0 and 2.
 ans = 2.8284 
 ```
 
+_Remark._ Be careful: the constructor `metric.impl.ExplicitMetricSpace()` will accept matrices that fail to be symmetric, square, or nonnegative, creating "metrics" that do not satisfy the mathematical definition, and which may lead to errors down the road. The triangle inequality is similarly easy to ignore, but this is often useful: sometimes real world "distances" or "similarities" satisfy all of the axioms of a metric except for the triangle inequality, and one can still define a Vietoris-Rips complex on top of this data.
+
 _Exercise 4_:
 One way to produce a torus is to take a square _[0, 1] x [0, 1]_ and then identify opposite sides. This is called a flat torus. More explicitly, the flat torus is the quotient space _([0, 1] x [0, 1]) / ~_, where _(0, y) ~ (1, y)_ for all _y_ in _[0, 1]_ and where _(x, 0) ~ (x, 1)_ for all _x_ in _[0, 1]_. The Euclidean metric on _[0, 1] x [0, 1]_ induces a metric on the flat torus. For example, in the induced metric on the flat torus, the distance between _(0, 1/2)_ and _(1, 1/2)_ is zero, since these two points are identified. The distance between _(1/10, 1/2)_ and _(9/10, 1/2)_ is _2/10_, by passing through the point _(0, 1/2) ~ (1, 1/2)_.
 
