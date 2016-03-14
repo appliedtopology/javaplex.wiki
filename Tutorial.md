@@ -643,7 +643,7 @@ We plot the two sets of landmark points to see the difference between random and
 
 Sequential maxmin seems to do a better job of choosing landmarks that cover the figure eight and that are spread apart. 
 
-_Remark._ We can select landmark points not only from Euclidean point clouds but also from explicit metric spaces. For example, if _m_space_ is an explicit metric space, then we may select landmarks using a command such as the following.
+_Remark._ We can select landmark points not only from Euclidean point clouds but also from more general metric spaces. For example, if _m_space_ is an explicit metric space, then we may select landmarks using a command such as the following.
 ```matlab
 >> maxmin_selector = api.Plex4.createMaxMinSelector(m_space, num_landmark_points); 
 ```
