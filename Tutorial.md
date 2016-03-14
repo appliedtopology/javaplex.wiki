@@ -585,7 +585,7 @@ betti_numbers_array
 
 This example makes it clear that the computed ``semi-infinite'' intervals do not necessarily persist until _t = ∞_: in a Vietoris-Rips stream, once _t_ is greater than the diameter of the point cloud, the Betti numbers for _VR(Z,t)_ will be _Betti<sub>0</sub> = 1_, _Betti<sub>1</sub> = Betti<sub>2</sub> = ... = 0_. The computed semi-infinite intervals are merely those that persist until _t = t<sub>max</sub>_. 
 
-_Remark._ We can build Vietoris-Rips streams not only on top of Euclidean point clouds, but also on top of explicit metric spaces. For example, if `m_space` were an explicit metric space, then we could call a command such as
+_Remark._ We can build Vietoris-Rips streams not only on top of Euclidean point clouds, but also on top of more general metric spaces. For example, if `m_space` were an explicit metric space (see Section [Explicit metric spaces]), then we could call the following command.
 ```matlab
 >> stream = api.Plex4.createVietorisRipsStream(m_space, max_dimension, max_filtration_value, num_divisions);  
 ```
