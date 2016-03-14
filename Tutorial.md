@@ -1,7 +1,6 @@
 ## Introduction
 
-The pdf version of this tutorial, which is the recommended format, is available at http://www.math.colostate.edu/~adams/research/javaplex_tutorial.pdf.
-<!--for download at https://github.com/appliedtopology/javaplex/releases/. It is called `javaplex_tutorial.pdf`.-->
+The pdf version of this tutorial, which is the recommended format, is available at for download at https://github.com/appliedtopology/javaplex/releases/. It is called `javaplex_tutorial.pdf`. It is also available at http://www.math.colostate.edu/~adams/research/javaplex_tutorial.pdf.
 
 ### Javaplex
 
