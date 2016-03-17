@@ -38,7 +38,7 @@ The current version of the plex family of software is known as javaPlex, whereas
 
 ## Other Goodies
 
-Along with javaPlex, there is a tool for viewing geometric simplicial complexes, known as plex-viewer. The google code page for it can be found [here](http://http://code.google.com/p/plex-viewer/). In the downloads, one can find a file named plex-viewer-examples---.tar.gz which contains the jar file as well as various examples.
+Along with javaPlex, there is a tool for viewing geometric simplicial complexes, known as plex-viewer. The google code page for it can be found [here](http://code.google.com/p/plex-viewer/). In the downloads, one can find a file named plex-viewer-examples---.tar.gz which contains the jar file as well as various examples.
 
 It has two modes of operation: direct drawing on screen, and pov script file output. The first mode simply draws the complex on the screen using OpenGL. The second mode produces a script file which can then be read by the Pov ray-tracer to produce a ray-traced image of the simplicial complex.
 
