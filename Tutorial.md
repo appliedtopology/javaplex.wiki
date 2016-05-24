@@ -1243,7 +1243,7 @@ _Exercise 12_:
 Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
 
 _Solution_:
-Since _m<sub>1</sub>_ is the distance from a point to its second closest landmark, we have _m<sub>1</sub>((1,0))=2=m<sub>1</sub>((1,2))_, and _m<sub>1</sub>((0,3))=√10_. It follows that the edge between _(1,0)_ and _(0, 3)_ has filtration value zero, and that points _(1,2)_ and _(0,3)_ are both witness for this edge at filtration value zero.
+Since _m<sub>1</sub>_ is the distance from a point to its second closest landmark, we have _m<sub>1</sub>((&plusmn;1,0))=2=m<sub>1</sub>((1,2))_, and _m<sub>1</sub>((0,3))=√10_. It follows that the edge between _(1,0)_ and _(0, 3)_ has filtration value zero, and that points _(1,2)_ and _(0,3)_ are both witness for this edge at filtration value zero.
 
 Since _m<sub>2</sub>_ is the distance from a point to its third closest landmark, we have _m<sub>2</sub>((1,0))=√10=m<sub>2</sub>((0,3))_ and _m<sub>2</sub>((1,2))=2√2_. It follows that the lone 2-simplex has filtration value zero, and that all five points of _Z_ are witnesses for this 2-simplex at filtration value zero.
 
