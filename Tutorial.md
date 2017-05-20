@@ -31,9 +31,13 @@ Javaplex requires version number 1.5 or higher.
 To install Javaplex for Matlab, go the latest release at https://github.com/appliedtopology/javaplex/releases/latest/. Download the zip file containing the Matlab examples, which should be called something like `matlab-examples-4.2.2.zip`.
 Extract the zip file. The resulting folder should be called `matlab_examples`; make sure you know the location of this folder and that it is not inside the zip file.
 
-In Matlab, change Matlab's "Current Folder" to the directory `matlab_examples` that you just extracted from the zip file. Run the `load_javaplex.m` file. 
+In Matlab, change Matlab's "Current Folder" to the directory `matlab_examples` that you just extracted from the zip file. In the Matlab command window, run the `load_javaplex.m` file. 
 ```matlab
 >> load_javaplex
+```
+Also in the Matlab command window, type the following command.
+```matlab
+>> import edu.stanford.math.plex4.*;
 ```
 Installation is complete. Confirm that Javaplex is working properly with the following command.
 ```matlab
