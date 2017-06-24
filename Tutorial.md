@@ -518,7 +518,7 @@ _House example._ Let's build a Vietoris-Rips stream from the house point cloud i
 ```matlab
 >> max_dimension = 3; 
 >> max_filtration_value = 4; 
->> num_divisions = 100; 
+>> num_divisions = 1000; 
 
 >> point_cloud = examples.PointCloudExamples.getHouseExample(); 
 >> stream = api.Plex4.createVietorisRipsStream(point_cloud, max_dimension, max_filtration_value, num_divisions);
@@ -549,7 +549,7 @@ We build the Vietoris-Rips stream.
 ```matlab
 >> max_dimension = 3; 
 >> max_filtration_value = 0.9; 
->> num_divisions = 100;
+>> num_divisions = 1000;
 ```
 Make sure you are in the directory `tutorial_examples` (you may need to enter the command `cd tutorial_examples`), and then load the file `pointsTorusGrid.mat`. The matrix `pointsTorusGrid` appears in your Matlab workspace.
 ```matlab
@@ -681,7 +681,7 @@ _Torus example._ Let's build a witness stream instance for 10,000 random points 
 >> num_points = 10000; 
 >> num_landmark_points = 50; 
 >> max_dimension = 3; 
->> num_divisions = 100; 
+>> num_divisions = 1000; 
 
 >> point_cloud = examples.PointCloudExamples.getRandomSphereProductPoints(num_points, 1, 2);
 >> landmark_selector = api.Plex4.createMaxMinSelector(point_cloud, num_landmark_points);
@@ -747,7 +747,7 @@ We use parameter _v = 1_.
 >> num_points = 1000; 
 >> num_landmark_points = 50; 
 >> nu = 1; 
->> num_divisions = 100; 
+>> num_divisions = 1000; 
 
 >> point_cloud = examples.PointCloudExamples.getRandomSpherePoints(num_points, max_dimension - 1);
 >> landmark_selector = api.Plex4.createMaxMinSelector(point_cloud, num_landmark_points); 
@@ -813,7 +813,7 @@ We pick 50 sequential maxmin landmark points, we find the value of _R_, and we b
 >> max_dimension = 3; 
 >> num_landmark_points = 50; 
 >> nu = 1; 
->> num_divisions = 500; 
+>> num_divisions = 1000; 
 
 >> landmark_selector = api.Plex4.createMaxMinSelector(pointsRange, num_landmark_points); 
 >> R = landmark_selector.getMaxDistanceFromPointsToLandmarks()  
@@ -884,7 +884,7 @@ We pick 50 sequential maxmin landmark points, we find the value of _R_, and we b
 >> max_dimension = 3; 
 >> num_landmark_points = 50; 
 >> nu = 1; 
->> num_divisions = 500; 
+>> num_divisions = 1000; 
 
 >> landmark_selector = api.Plex4.createMaxMinSelector(pointsOpticalDct_k300, num_landmark_points); 
 >> R = landmark_selector.getMaxDistanceFromPointsToLandmarks()  
@@ -939,7 +939,7 @@ We pick 50 sequential maxmin landmark points, we find the value of _R_, and we b
 >> max_dimension = 3; 
 >> num_landmark_points = 50; 
 >> nu = 1; 
->> num_divisions = 500; 
+>> num_divisions = 1000; 
 
 >> landmark_selector = api.Plex4.createMaxMinSelector(pointsOpticalDct_k15, num_landmark_points); 
 >> R = landmark_selector.getMaxDistanceFromPointsToLandmarks()  
@@ -1009,7 +1009,7 @@ We pick 100 sequential maxmin landmark points, and we build the lazy witness str
 >> num_landmark_points = 100;
 >> max_filtration_value = 0.5;
 >> nu = 1;
->> num_divisions = 500;
+>> num_divisions = 1000;
 
 >> landmark_selector = api.Plex4.createMaxMinSelector(pointsCycloOctane, num_landmark_points);
 >> R = landmark_selector.getMaxDistanceFromPointsToLandmarks() 
