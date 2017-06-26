@@ -1208,7 +1208,7 @@ Build the following simplicial complex in Javaplex.
 Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
 
 _Solution_:
-See the Matlab script `exercise_1.m`} in folder `tutorial_solutions` for a solution. You should compute _Betti<sub>0</sub>=1_, i.e. one connected component, and _Betti<sub>1</sub>=2_, i.e. two 1-dimensional holes.
+See the Matlab script `exercise_1.m` in folder `tutorial_solutions` for a solution. You should compute _Betti<sub>0</sub>=1_, i.e. one connected component, and _Betti<sub>1</sub>=2_, i.e. two 1-dimensional holes.
 
 _Exercise 2_: 
 Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers. _Hint: You will need at least 7 vertices_ (Hatcher 2002, page 107). _We recommend using a _3x3_ grid of 9 vertices. 
