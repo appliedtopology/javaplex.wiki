@@ -202,6 +202,11 @@ We don't display the output from this command in the tutorial, because the repre
 
 See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
 
+_Exercise 1_:
+Build the following simplicial complex in Javaplex.
+
+Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
+
 _Exercise 1_: 
 Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers. _Hint: You will need at least 7 vertices (Hatcher 2002, page 107). We recommend using a_ _3x3_ _grid of 9 vertices_. 
 
