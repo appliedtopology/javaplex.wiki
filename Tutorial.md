@@ -205,7 +205,7 @@ See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
 _Exercise 1_:
 Build the following simplicial complex in Javaplex.
 
-![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
+![](https://github.com/appliedtopology/javaplex/blob/master/reports/javaplex_tutorial/smallSimplicialComplex.png)
 
 Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
 
@@ -1203,9 +1203,12 @@ Several exercise solutions are accompanied by Matlab scripts, which are availabl
 _Exercise 1_:
 Build the following simplicial complex in Javaplex.
 
-![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
+![](https://github.com/appliedtopology/javaplex/blob/master/reports/javaplex_tutorial/smallSimplicialComplex.png)
 
 Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
+
+_Solution_:
+See the Matlab script `exercise_1.m`} in folder `tutorial_solutions` for a solution. You should compute _Betti<sub>0</sub>=1_, i.e. one connected component, and _Betti<sub>1</sub>=2_, i.e. two 1-dimensional holes.
 
 _Exercise 2_: 
 Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers. _Hint: You will need at least 7 vertices_ (Hatcher 2002, page 107). _We recommend using a _3x3_ grid of 9 vertices. 
@@ -1254,6 +1257,9 @@ Compute the persistent homology of the Vietoris-Rips complex of the collection o
 
 Perturb the points with a small amount of noise. Do the barcodes change a lot or only a little?
 
+_Solution_:
+See the Matlab script `exercise_8.m` for a solution. When a small amount of noise is added, the barcodes should only change by a little bit. This is due to the stability theorem in Chazal et al. (2013).
+
 _Exercise 9_:
 Compute the persistent homology of the Vietoris-Rips complex of 75 points randomly sampled from a "figure 8" space. You can get these points using the following command:
 
@@ -1262,6 +1268,9 @@ Compute the persistent homology of the Vietoris-Rips complex of 75 points random
 ```
 
 We suggest including simplices up to dimension 3, and setting the max filtration value to be 1.1. Does the persistent homology agree with what you would expect?
+
+_Solution_:
+See the Matlab script `exercise_9.m` for a solution.
 
 _Exercise 10_:
 In the torus example, slowly increase the values for _t<sub>max</sub>_, _d<sub>max</sub>_ and note how quickly the size of the Vietoris-Rips stream and the time of computation grow. Either increasing _t<sub>max</sub>_ from 0.9 to 1 or increasing _d<sub>max</sub>_ from 3 to 4 roughly doubles the size of the Vietoris-Rips stream. 
@@ -1274,22 +1283,28 @@ Write a Matlab script that will select _n_ even-spaced points from the unit circ
 
 Do you ever get homology in dimension above 1?
 
+_Solution_:
+See the Matlab script `exercise_11.m` for a solution. Homology above dimension 1 does appear; this and more is explained in the papers Adamaszek (2013), Adamaszek et al. (2016), Adamaszek and Adams (2017), Adamaszek et al. (2017).
+
 _Exercise 12_:
 Find a planar dataset _Z_ in _R<sup>2</sup>_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>2</sub>_. Build a Vietoris-Rips stream to confirm your answer. 
 
 _Solution_:
-See the Matlab script `exercise_8.m` for a solution. Our planar dataset is 6 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is an octahedron.
+See the Matlab script `exercise_8.m` for a solution. Our planar dataset is 6 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is an octahedron. It is also the boundary of the 3-dimensional cross-polytope on 6 vertices.
 
 _Exercise 13_:
 Find a planar dataset _Z_ in _R<sup>2</sup>_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>6</sub>_. When building a Vietoris-Rips stream to confirm your answer, don't forget to choose _d<sub>max</sub> = 7_.  
 
 _Solution_:
-See the Matlab script `exercise_9.m` for a solution. Our planar dataset is 14 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is homeomorphic to the 6-sphere. It has 14 vertices because it is obtained by suspending the 0-sphere six times, for a total of _2 + (6 x 2) = 14_ vertices.
+See the Matlab script `exercise_9.m` for a solution. Our planar dataset is 14 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is homeomorphic to the 6-sphere. It is also the boundary of the 7-dimensional cross-polytope on 14 vertices. It has 14 vertices because it is obtained by suspending the 0-sphere six times, for a total of _2 + (6 x 2) = 14_ vertices.
 
 _Exercise 14_:
 Let _X_ be 8 vertices of the cube in _R<sup>3</sup>_: _X={(&plusmn;1, &plusmn;1, &plusmn;1)}$. Equip _X_ with the Euclidean metric. Compute the persistent homology of the Vietoris-Rips complex of _X_. Include simplices up to dimension 7 (i.e. all possible simplices).
 
 Do you get ever homology above dimension 2?
+
+_Solution_:
+See the Matlab script `exercise_14.m` for a solution. The 3-dimensional homology appears because for a range of scales, this Vietors-Rips complex is isomorphic to a 3-sphere, in fact the boundary of the 4-dimensional cross-polytope on 8 vertices.
 
 _Exercise 15_:
 Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
@@ -1362,7 +1377,17 @@ See the Matlab script `exercise_19.m` and the Matlab function `getDoubleTorusPoi
 
 
 
-## Bibliography 
+## Bibliography
+
+M. Adamaszek. Clique complexes and graph powers. _Israel Journal of Mathematics_, 196(1):295–319, 2013.
+
+M. Adamaszek and H. Adams. The Vietoris–Rips complexes of a circle. To appear in _Pacific Journal of
+Mathematics_, 2017.
+
+M. Adamaszek, H. Adams, F. Frick, C. Peterson, and C. Previte-Johnson. Nerve complexes of circular arcs.
+_Discrete & Computational Geometry_, 56:251–273, 2016.
+
+M. Adamaszek, H. Adams, and F. Motta. Random cyclic dynamical systems. _Advances in Applied Mathematics_, 83:1–23, 2017.
 
 H. Adams and G. Carlsson. On the nonlinear statistics of range image patches. _SIAM J. Img. Sci._, 2: 110-117, 2009.
 
@@ -1371,6 +1396,9 @@ M. A. Armstrong. _Basic Topology_. Springer, New York, Berlin, 1983.
 M. W. Brown, S. Martin, S. N. Pollock, E. A. Coutsias, and J. P. Watson. Algorithmic dimensionality reduction for molecular structure analysis. _Journal of Chemical Physics_, 129:064118, 2008.
 
 G. Carlson, T. Ishkhanov, V. de Silva, and A. Zomorodian. On the local behavior of spaces of natural images. _Int. J. Computer Vision_, 76:1-12, 2008.
+
+F. Chazal, V. de Silva, and S. Oudot. Persistence stability for geometric complexes. _Geometriae Dedicata_,
+pages 1–22, 2013.
 
 V. de Silva and G. Carlsson. Topological estimation using witness complexes. In _Eurographics Symposium on Point-Based Graphics_, June 2004.
 
