@@ -204,7 +204,9 @@ See Appendix [Exercise solutions](#exercise-solutions) for exercise solutions.
 
 _Exercise 1_:
 Build the following simplicial complex in Javaplex.
+
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
+
 Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
 
 _Exercise 2_: 
@@ -630,7 +632,7 @@ _Exercise 13_:
 Find a planar dataset _Z_ in _R<sup>2</sup>_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>6</sub>_. When building a Vietoris-Rips stream to confirm your answer, don't forget to choose _d<sub>max</sub> = 7_. 
 
 _Exercise 14_:
-Let _X_ be 8 vertices of the cube in _R<sup>3</sup>_: _X={(&plusmn;1, &plusmn;1, &plusmn;1)}$. Equip _X_ with the Euclidean metric. Compute the persistent homology of the Vietoris-Rips complex of _X_. Include simplices up to dimension 7 (i.e. all possible simplices).
+Let _X_ be 8 vertices of the cube in _R<sup>3</sup>_: _X={(&plusmn;1, &plusmn;1, &plusmn;1)}_. Equip _X_ with the Euclidean metric. Compute the persistent homology of the Vietoris-Rips complex of _X_. Include simplices up to dimension 7 (i.e. all possible simplices).
 
 Do you get ever homology above dimension 2?
 
@@ -1198,73 +1200,104 @@ _Note:_ As its name suggests, the m-file `kDensitySlow.m` is not the most effici
 
 Several exercise solutions are accompanied by Matlab scripts, which are available in the folder `tutorial_solutions`.
 
-_Exercise 1_: 
+_Exercise 1_:
+Build the following simplicial complex in Javaplex.
+
+![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/s1.png)
+
+Compute its Betti numbers (i.e. the ranks of its homology groups, or the number of holes it has in each dimension).
+
+_Exercise 2_: 
 Build a simplicial complex homeomorphic to the torus. Compute its Betti numbers. _Hint: You will need at least 7 vertices_ (Hatcher 2002, page 107). _We recommend using a _3x3_ grid of 9 vertices. 
 
 _Solution_:
-See the Matlab script `exercise_1.m` in folder `tutorial_solutions` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides.
+See the Matlab script `exercise_2.m` in folder `tutorial_solutions` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/torus.png)
 
-_Exercise 2_:
+_Exercise 3_:
 Build a simplicial complex homeomorphic to the Klein bottle. Check that it has the same Betti numbers as the torus over _Z/2Z_ coefficients but different Betti numbers over _Z/3Z_ coefficients. 
 
 _Solution_:
-See the Matlab script `exercise_2.m` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides, with left and right sides identified with a twist. 
+See the Matlab script `exercise_3.m` for a solution. We use 9 vertices, which we think of as a _3x3_ grid numbered as a telephone keypad. We identify opposite sides, with left and right sides identified with a twist. 
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/klein.png)
 
-_Exercise 3_:
+_Exercise 4_:
 Build a simplicial complex homeomorphic to the projective plane. Find its Betti numbers over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Solution_:
-See the Matlab script `exercise_3.m` for a solution. We use the minimal triangulation for the projective plane, which contains 6 vertices.
+See the Matlab script `exercise_4.m` for a solution. We use the minimal triangulation for the projective plane, which contains 6 vertices.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/projPlane.png)
 
-_Exercise 4_:
+_Exercise 5_:
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat torus. Create an explicit metric space from this distance matrix.
 
 _Solution_:
-See the Matlab script `exercise_4.m` and the Matlab function `flatTorusDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_5.m` and the Matlab function `flatTorusDistanceMatrix.m` for a solution.
 
-_Exercise 5_:
+_Exercise 6_:
 Write a Matlab script or function that selects 1,000 random points from the square _[0, 1] x [0, 1]_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the flat Klein bottle. Create an explicit metric space from this distance matrix.
 
 _Solution_:
-See the Matlab script `exercise_5.m` and the Matlab function `flatKleinDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_6.m` and the Matlab function `flatKleinDistanceMatrix.m` for a solution.
 
-_Exercise 6_:
+_Exercise 7_:
 Write a Matlab script or function that selects 1,000 random points from the unit sphere _S<sup>2</sup>_ in _R<sup>3</sup>_ and then computes the 1,000 x 1,000 distance matrix for these points under the induced metric on the projective plane. Create an explicit metric space from this distance matrix.
 
 _Solution_:
-See the Matlab script `exercise_6.m` and the Matlab function `projPlaneDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_7.m` and the Matlab function `projPlaneDistanceMatrix.m` for a solution.
 
-_Exercise 7_:
-Slowly increase the values for _t<sub>max</sub>_, _d<sub>max</sub>_ and note how quickly the size of the Vietoris-Rips stream and the time of computation grow. Either increasing _t<sub>max</sub>_ from 0.9 to 1 or increasing _d<sub>max</sub>_ from 3 to 4 roughly doubles the size of the Vietoris-Rips stream. 
+_Exercise 8_:
+Compute the persistent homology of the Vietoris-Rips complex of the collection of points _{(-1,0),(1,0),(-1,2),(1,2),(0,3),(4,0),(4,2)}_ in the plane (i.e. a house with a garage).
+
+Perturb the points with a small amount of noise. Do the barcodes change a lot or only a little?
+
+_Exercise 9_:
+Compute the persistent homology of the Vietoris-Rips complex of 75 points randomly sampled from a "figure 8" space. You can get these points using the following command:
+
+```matlab
+>> point_cloud = examples.PointCloudExamples.getRandomFigure8Points(75);
+```
+
+We suggest including simplices up to dimension 3, and setting the max filtration value to be 1.1. Does the persistent homology agree with what you would expect?
+
+_Exercise 10_:
+In the torus example, slowly increase the values for _t<sub>max</sub>_, _d<sub>max</sub>_ and note how quickly the size of the Vietoris-Rips stream and the time of computation grow. Either increasing _t<sub>max</sub>_ from 0.9 to 1 or increasing _d<sub>max</sub>_ from 3 to 4 roughly doubles the size of the Vietoris-Rips stream. 
 
 _Solution_:
 No solution included.
 
-_Exercise 8_:
-Find a planar dataset _Z_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>2</sub>_. Build a Vietoris-Rips stream to confirm your answer. 
+_Exercise 11_:
+Write a Matlab script that will select _n_ even-spaced points from the unit circle in the plane. Compute the persistent homology of the Vietoris-Rips complex of 4 points, 6, 9, 12, 15 points, and 20 equally spaced points. We suggest including simplices up to dimension 4 to start.
+
+Do you ever get homology in dimension above 1?
+
+_Exercise 12_:
+Find a planar dataset _Z_ in _R<sup>2</sup>_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>2</sub>_. Build a Vietoris-Rips stream to confirm your answer. 
 
 _Solution_:
 See the Matlab script `exercise_8.m` for a solution. Our planar dataset is 6 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is an octahedron.
 
-_Exercise 9_:
-Find a planar dataset _Z_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>6</sub>_. When building a Vietoris-Rips stream to confirm your answer, don't forget to choose _d<sub>max</sub> = 7_. 
+_Exercise 13_:
+Find a planar dataset _Z_ in _R<sup>2</sup>_ and a filtration value _t_ such that _VR(Z,t)_ has nonzero _Betti<sub>6</sub>_. When building a Vietoris-Rips stream to confirm your answer, don't forget to choose _d<sub>max</sub> = 7_.  
 
 _Solution_:
 See the Matlab script `exercise_9.m` for a solution. Our planar dataset is 14 evenly spaced points on the unit circle. We build a Vietoris-Rips stream which, at the correct filtration value, is homeomorphic to the 6-sphere. It has 14 vertices because it is obtained by suspending the 0-sphere six times, for a total of _2 + (6 x 2) = 14_ vertices.
 
-_Exercise 10_:
+_Exercise 14_:
+Let _X_ be 8 vertices of the cube in _R<sup>3</sup>_: _X={(&plusmn;1, &plusmn;1, &plusmn;1)}$. Equip _X_ with the Euclidean metric. Compute the persistent homology of the Vietoris-Rips complex of _X_. Include simplices up to dimension 7 (i.e. all possible simplices).
+
+Do you get ever homology above dimension 2?
+
+_Exercise 15_:
 Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Suppose we are using sequential maxmin to select a set _L_ of 3 landmarks, and the first (randomly selected) landmark is _(1,0)_. Find by hand the other two landmarks in _L_. 
 
 _Solution_:
 _L_ is the set _{(1, 0), (0, 3), (-1, 0)}_.
 
-_Exercise 11_:
+_Exercise 16_:
 Let _Z_ be a point cloud and _L_ a landmark subset. Show that if _L_ is chosen via sequential maxmin, then for any _l<sub>i</sub> , l<sub>j</sub>_ in _L_, we have _d(l<sub>i</sub> , l<sub>j</sub>)_ ≥ _R_. 
 
 _Solution_:
@@ -1274,7 +1307,7 @@ We proceed using a proof by contradiction. Suppose that _d(l<sub>i</sub> , l<sub
 _d(l<sub>j</sub> , L<sub>j-1</sub>)_ ≤ _d(l<sub>j</sub> , l<sub>i</sub>)_ = _d(l<sub>i</sub> , l<sub>j</sub>)_ < _R_ = _d(z, L)_ ≤ _d(z, L_<sub>j-1</sub>)_.
 This contradicts the fact that landmark _l<sub>j</sub>_ was chosen at the _j_-th step of sequential maxmin. Hence, it must be the case that _d(l<sub>i</sub> , l<sub>j</sub>)_ ≥ _R_.
 
-_Exercise 12_:
+_Exercise 17_:
 Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_?
 
 _Solution_:
@@ -1282,13 +1315,13 @@ Since _m<sub>1</sub>_ is the distance from a point to its second closest landmar
 
 Since _m<sub>2</sub>_ is the distance from a point to its third closest landmark, we have _m<sub>2</sub>((&plusmn;1,0))=√10=m<sub>2</sub>((0,3))_ and _m<sub>2</sub>((&plusmn;1,2))=2√2_. It follows that the lone 2-simplex has filtration value zero, and that all five points of _Z_ are witnesses for this 2-simplex at filtration value zero.
 
-_Exercise 13_:
+_Exercise 18_:
 Let _Z_ be the point cloud from Section [Euclidean metric spaces](#euclidean-metric-spaces), corresponding to the house point cloud. Let _L = {(1,0),(0,3),(-1,0)}_ be the landmark subset. Let _v = 1_. Find by hand the filtration value for the edge between vertices _(1,0)_ and _(0,3)_. Which point or points witness this edge? What is the filtration value for the lone 2-simplex _[(1,0),(0,3),(-1,0)]_? 
 
 _Solution_:
 The edge between _(1, 0)_ and _(0, 3)_ has filtration value _2-√2_. Point _(1, 2)_ witnesses this edge. The lone 2-simplex has filtration value _√2_, which is when the edge between _(1, 0)_ and _(-1, 0)_ appears.
 
-_Exercise 14_:
+_Exercise 19_:
 Repeat the above exercise with _v = 0_ and with _v = 2_. 
 
 _Solution_:
@@ -1296,31 +1329,31 @@ First we do the case when _v = 0_. The edge between _(1, 0)_ and _(0, 3)_ has fi
 
 Next we do the case when _v = 2_. The edge between _(1, 0)_ and _(0, 3)_ has filtration value zero. Points _(1, 2)_ or _(0, 3)_ witness this edge. The lone 2-simplex has filtration value zero.
 
-_Exercise 15_:
+_Exercise 20_:
 Check that the 1-skeleton of a witness complex _W(Z,L,t)_ is the same as the 1-skeleton of a lazy witness complex _LW<sub>2</sub>(Z,L,t)_. As a consequence, _LW<sub>2</sub>(Z,L,t)_ is the flag complex of _W(Z,L,t)_. 
 
 _Solution_:
 This follows from the definition of the witness stream and the definition of the lazy witness stream for _v = 2_.
 
-_Exercise 16_:
+_Exercise 21_:
 In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat torus. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a torus.
 
 _Solution_:
-See the Matlab script `exercise_16.m` and the Matlab function `flatTorusDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_21.m` and the Matlab function `flatTorusDistanceMatrix.m` for a solution.
 
-_Exercise 17_:
+_Exercise 22_:
 In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a flat Klein bottle. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a Klein bottle, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Solution_:
-See the Matlab script `exercise_17.m` and the Matlab function `flatKleinDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_22.m` and the Matlab function `flatKleinDistanceMatrix.m` for a solution.
 
-_Exercise 18_:
+_Exercise 23_:
 In an exercise in Section [Explicit metric spaces](#explicit-metric-spaces) you created an explicit metric space for 1,000 random points on a projective plane. Build a lazy witness stream on this explicit metric space with 50 landmarks chosen via sequential maxmin and with _v = 1_.  Confirm the barcodes match the homology of a projective plane, over _Z/2Z_ and _Z/3Z_ coefficients.
 
 _Solution_:
-See the Matlab script `exercise_18.m` and the Matlab function `projPlaneDistanceMatrix.m` for a solution.
+See the Matlab script `exercise_23.m` and the Matlab function `projPlaneDistanceMatrix.m` for a solution.
 
-_Exercise 19_:
+_Exercise 24_:
 Sample points from an embedding of a double torus, that is, a surface of genus two, in _R<sup>3</sup>_. Build a lazy witness stream on this Euclidean metric space. Confirm the barcodes match the homology of a double torus. Choosing suitable parameters will not be easy.
 
 _Solution_:
