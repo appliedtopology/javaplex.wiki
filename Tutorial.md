@@ -362,7 +362,7 @@ _House example._ Let's give Euclidean coordinates to the points of our house.
 
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/houseCoord.png)
 
-You can enter these coordinates manually.
+You can enter these coordinates manually as a Matlab matrix.
 ```matlab
 >> point_cloud = [-1,0; 1,0; 1,2; -1,2; 0,3]
 point_cloud = 
@@ -372,11 +372,6 @@ point_cloud =
  1     2
 -1     2
  0     3
-```
-
-Or alternatively, these coordinates are stored as a Javaplex example.
-```matlab
->> point_cloud = examples.PointCloudExamples.getHouseExample();
 ```
 
 We create a metric space using these coordinates. The input to the `EuclideanMetricSpace` method is a matrix whose _i_-th row lists the coordinates of the _i_-th point.
