@@ -891,6 +891,8 @@ Range primary circle
 
 The projection of _X<sup>5</sup>(300,30)_ above shows a circle. It is called the range primary circle and is parameterized as shown above.
 
+This dataset is also analyzed using the Nudged Elastic Band (NEB) method and Morse theory in Adams et al. (2015).
+
 
 ### Optical image patches
 
@@ -1383,6 +1385,8 @@ M. Adamaszek, H. Adams, F. Frick, C. Peterson, and C. Previte-Johnson. Nerve com
 _Discrete & Computational Geometry_, 56:251–273, 2016.
 
 M. Adamaszek, H. Adams, and F. Motta. Random cyclic dynamical systems. _Advances in Applied Mathematics_, 83:1–23, 2017.
+
+H. Adams, A. Atanasov, and G. Carlsson. Nudged elastic band in topological data analysis. _Topological methods in nonlinear analysis_, 45(1):247-272, 2015.
 
 H. Adams and G. Carlsson. On the nonlinear statistics of range image patches. _SIAM J. Img. Sci._, 2: 110-117, 2009.
 
