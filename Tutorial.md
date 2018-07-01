@@ -1376,15 +1376,17 @@ See the Matlab script `exercise_24.m` and the Matlab function `getDoubleTorusPoi
 
 ## Bibliography
 
-M. Adamaszek. Clique complexes and graph powers. _Israel Journal of Mathematics_, 196(1):295â€“319, 2013.
+M. Adamaszek. Clique complexes and graph powers. _Israel Journal of Mathematics_, 196(1):295â€-319, 2013.
 
-M. Adamaszek and H. Adams. The Vietorisâ€“Rips complexes of a circle. To appear in _Pacific Journal of
+M. Adamaszek and H. Adams. The Vietoris-Rips complexes of a circle. _Pacific Journal of Mathematics_, 290(1):1-40, 2017.
+
+M. Adamaszek and H. Adams. The Vietoris-€“Rips complexes of a circle. To appear in _Pacific Journal of
 Mathematics_, 2017.
 
 M. Adamaszek, H. Adams, F. Frick, C. Peterson, and C. Previte-Johnson. Nerve complexes of circular arcs.
-_Discrete & Computational Geometry_, 56:251â€“273, 2016.
+_Discrete & Computational Geometry_, 56:251-€“273, 2016.
 
-M. Adamaszek, H. Adams, and F. Motta. Random cyclic dynamical systems. _Advances in Applied Mathematics_, 83:1â€“23, 2017.
+M. Adamaszek, H. Adams, and F. Motta. Random cyclic dynamical systems. _Advances in Applied Mathematics_, 83:1-€“23, 2017.
 
 H. Adams, A. Atanasov, and G. Carlsson. Nudged elastic band in topological data analysis. _Topological methods in nonlinear analysis_, 45(1):247-272, 2015.
 
