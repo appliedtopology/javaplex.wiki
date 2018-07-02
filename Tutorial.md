@@ -62,7 +62,7 @@ Below is a brief math review. For more details, see Armstrong (1983), Edelsbrunn
 An abstract simplicial complex is given by the following data.
 
   * A set _Z_ of vertices or 0-simplices.
-  * For each _k≥1_, a set of _k_-simplices _s=[z<sub>0</sub>,z<sub>1</sub>,...,z<sub>k</sub>]_, where _z<sub>i</sub>_ is in _Z_.
+  * For each _k&gt;1_, a set of _k_-simplices _s=[z<sub>0</sub>,z<sub>1</sub>,...,z<sub>k</sub>]_, where _z<sub>i</sub>_ is in _Z_.
   * Each _k_-simplex has _k+1_ faces obtained by deleting one of the vertices. The following membership property must be satisfied: if _s_ is in the simplicial complex, then all faces of _s_ must be in the simplicial complex.
 
 We think of 0-simplices as vertices, 1-simplices as edges, 2-simplices as triangular faces, and 3-simplices as tetrahedrons. 
@@ -73,12 +73,12 @@ Betti numbers help describe the homology of a simplicial complex _X_. The value 
 
 
 ### Filtered simplicial complexes
-A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(t')_ whenever _t ≤ t'_. The filtration value of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
+A filtration on a simplicial complex _X_ is a collection of subcomplexes _X(t)_ of _X_ for real values of _t_ such that _X(t)_ is a subcomplx of _X(t')_ whenever _t &lt; t'_. The filtration value of a simplex _s_ in _X_ is the smallest _t_ such that _s_ is in _X(t)_. In Javaplex, filtered simplicial complexes (or more generally filtered chain complexes) are called streams. 
 
 ### Persistent homology
-Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration value _t<sub>start</sub>_, remains open for _t<sub>start</sub> ≤ t < t<sub>end</sub>_, and closes at value _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
+Betti intervals help describe how the homology of _X(t)_ changes with _t_. A _k_-dimensional Betti interval, with endpoints [_t<sub>start</sub>_, _t<sub>end</sub>_), corresponds roughly to a _k_-dimensional hole that appears at filtration value _t<sub>start</sub>_, remains open for _t<sub>start</sub> $lt; t < t<sub>end</sub>_, and closes at value _t<sub>end</sub>_. We are often interested in Betti intervals that persist for a long filtration range. 
 
-Persistent homology depends heavily on functoriality: for _t ≤ t'_, the inclusion _i:X(t) -> X(t')_ of simplicial complexes induces a map _i:H<sub>k</sub>(X(t)) -> H<sub>k</sub>(X(t'))_ between homology groups. 
+Persistent homology depends heavily on functoriality: for _t &lt; t'_, the inclusion _i:X(t) -> X(t')_ of simplicial complexes induces a map _i:H<sub>k</sub>(X(t)) -> H<sub>k</sub>(X(t'))_ between homology groups. 
 
 
 
