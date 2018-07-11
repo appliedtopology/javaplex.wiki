@@ -8,7 +8,15 @@ Javaplex is a Java software package for computing the persistent homology of fil
 
 This tutorial is written for those using Javaplex with Matlab. However, one can run Javaplex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
 
-If you are interested in Javaplex, then you may also be interested in the software package Dionysus by Dmitriy Morozov (http://www.mrzv.org/software/dionysus) or the software package Persus by Vidit Nanda (http://www.sas.upenn.edu/~vnanda/perseus/index.html).
+If you are interested in Javaplex, then you may also be interested in the software packages.
+
+  * GUDHI (http://gudhi.gforge.inria.fr/)
+  * Ripser (https://github.com/Ripser)
+  * PHAT (https://github.com/blazs/phat)
+  * Dionysus (http://www.mrzv.org/software/dionysus)
+  * R-TDA (https://cran.r-project.org/web/packages/TDA/index.html)
+  * Persus (http://www.sas.upenn.edu/~vnanda/perseus/index.html)
+  * Rivet (http://rivet.online/)
 
 Please email Henry at `henry.adams@colostate.edu` or Andrew at `andrew.tausz@gmail.com` if you have questions about this tutorial.
 
