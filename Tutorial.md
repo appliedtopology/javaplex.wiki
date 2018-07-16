@@ -1118,6 +1118,10 @@ The Euler characteristic is 2 = 1 - 0 + 0 - 0 + 0 - 0 + 1, using the alternating
 ### Displaying the simplices in a stream
 It is possible to display the simplices in a stream, along with their filtration values. You can also obtain the vertices of each simplex as a Matlab matrix. For an example of how to do this, please see the file [dump_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/dump_example.m) in the folder `basic_examples`.
 
+### Displaying the boundary matrix of a homology computation
+
+It is possible to display the boundary matrix of a homology computation. For an example of how to do this, please see the file [boundary_extraction_example.m](https://github.com/appliedtopology/javaplex/blob/master/src/matlab/for_distribution/basic_examples/boundary_extraction_example.m) in the folder `basic_examples`.
+
 
 ### Computing the bottleneck distance
 
