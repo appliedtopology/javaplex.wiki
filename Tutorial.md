@@ -8,15 +8,8 @@ Javaplex is a Java software package for computing the persistent homology of fil
 
 This tutorial is written for those using Javaplex with Matlab. However, one can run Javaplex without Matlab; see https://github.com/appliedtopology/javaplex/wiki/Interoperability.
 
-If you are interested in Javaplex, then you may also be interested in the software packages.
-
-  * GUDHI (http://gudhi.gforge.inria.fr/)
-  * Ripser (https://github.com/Ripser)
-  * PHAT (https://github.com/blazs/phat)
-  * Dionysus (http://www.mrzv.org/software/dionysus)
-  * R-TDA (https://cran.r-project.org/web/packages/TDA/index.html)
-  * Persus (http://www.sas.upenn.edu/~vnanda/perseus/index.html)
-  * Rivet (http://rivet.online/)
+If you are interested in Javaplex, then there are many other software packages that you may also be interested in.
+See https://www.math.colostate.edu/~adams/advising/#software for one list of applied topology software packages.
 
 Please email Henry at `henry.adams@colostate.edu` or Andrew at `andrew.tausz@gmail.com` if you have questions about this tutorial.
 
@@ -1026,7 +1019,7 @@ The corresponding Matlab script is `cyclo_octane_example.m`, and it relies on th
 ![](https://github.com/appliedtopology/javaplex/raw/master/reports/javaplex_tutorial/Cyclooctane-boat-chair-3D-balls.png)
 The cyclo-octane molecule consists of a ring of 8 carbon atoms (black), each bonded to a pair of hydrogen atoms (white).
 
-The cyclo-octane molecule C<sub>8</sub>H<sub>16</sub> consists of a ring of 8 carbons atoms, each bonded to a pair of hydrogen atoms. A conformation of this molecule is a chemically and physically possible realization in 3D space, modulo translations and rotations. The locations of the carbon atoms in a conformation determine the locations of the hydrogen atoms via energy minimization, and hence each molecule conformation can be mapped to a point in _R<sup>24</sup>=R<sup>8x3</sup>_, as there are eight carbon atoms in the molecule and each carbon location is represented by three coordinates _x,y,z_. This map realizes the conformation space of cyclo-octane as a subset of _R<sup>24</sup>_. It turns out that the conformation space is a two-dimensional stratefied space, i.e. a two-dimensional manifold with singularities. Furthermore, Brown et al. (2008), Martin et al. (2010), and Martin and Watson (2011) show that the conformation space of cyclo-octane is the union of a sphere with a Klein bottle, glued together along two circles of singularities (see Figures 7 and 8 in Martin and Watson (2011)). Indeed, the algorithm they develop allows them to triangulate this conformation space from a finite sample.
+The cyclo-octane molecule C<sub>8</sub>H<sub>16</sub> consists of a ring of 8 carbons atoms, each bonded to a pair of hydrogen atoms. A conformation of this molecule is a chemically and physically possible realization in 3D space, modulo translations and rotations. The locations of the carbon atoms in a conformation determine the locations of the hydrogen atoms via energy minimization, and hence each molecule conformation can be mapped to a point in _R<sup>24</sup>=R<sup>8x3</sup>_, as there are eight carbon atoms in the molecule and each carbon location is represented by three coordinates _x,y,z_. This map realizes the conformation space of cyclo-octane as a subset of _R<sup>24</sup>_. It turns out that the conformation space is a two-dimensional stratified space, i.e. a two-dimensional manifold with singularities. Furthermore, Brown et al. (2008), Martin et al. (2010), and Martin and Watson (2011) show that the conformation space of cyclo-octane is the union of a sphere with a Klein bottle, glued together along two circles of singularities (see Figures 7 and 8 in Martin and Watson (2011)). Indeed, the algorithm they develop allows them to triangulate this conformation space from a finite sample.
 
 Zomorodian (2012) uses the cyclo-octane dataset as an example to show that we can efficiently recover the homology groups of the conformation space using persistent homology. In this section we essentially follow Zomorodian's example. We begin with a sample of 6,040 points on the conformation space (this data is publicly available at Shawn Martin's webpage http://www.sandia.gov/~smartin/software.html) and compute the resulting persistent homology. We obtain the Betti numbers _Betti<sub>0</sub> = Betti<sub>1</sub> = 1_ and _Betti<sub>2</sub> = 2_, which match the homology groups of the union of a sphere with a Klein bottle, glued together along two circles of singularities.
 
