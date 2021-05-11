@@ -74,13 +74,13 @@ public class WitnessComplexDemo {
 To compile the program, execute:
 
 ```
-javac -classpath javaplex-4.1.0.jar WitnessComplexDemo.java
+javac -classpath javaplex.jar WitnessComplexDemo.java
 ```
 
 To run it, execute:
 
 ```
-java -classpath .:javaplex-4.1.0.jar WitnessComplexDemo
+java -classpath .:javaplex.jar WitnessComplexDemo
 ```
 
 Alternatively, one may use an IDE such as [Eclipse](http://www.eclipse.org) and import the necessary jar files.
@@ -97,7 +97,7 @@ JavaPlex can be used from the Mathematica computer algebra system by using the J
 
 ```Mathematica
 Needs["JLink`"];
-AddToClassPath["/<path-to-javaplex>/javaplex-4.2.0.jar"];
+AddToClassPath["/<path-to-javaplex>/javaplex.jar"];
 Plex4 = LoadJavaClass["edu.stanford.math.plex4.api.Plex4"]
 sq = Plex4`createEuclideanMetricSpace[{{1, 0}, {1, 1}, {0, 0}, {0, 1}}]
 vr = Plex4`createVietorisRipsStream[sq, 2, 2.0]
