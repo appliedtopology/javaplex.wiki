@@ -29,7 +29,7 @@ from edu.stanford.math.plex4 import *
 
 The following example shows how to run from Java. 
 
-In a folder of your choice, download the file javaplex-4.1.0.jar. In the same folder, create a file named `WitnessComplexDemo.java` with the following contents:
+In a folder of your choice, download the file javaplex.jar (included in `matlab_examples/lib` or in `javaplex-processing-lib/library` from the release distributions https://github.com/appliedtopology/javaplex/releases/ ). In the same folder, create a file named `WitnessComplexDemo.java` with the following contents:
 
 ```java
 import edu.stanford.math.plex4.api.Plex4;
